@@ -13,7 +13,8 @@ import { deepCopy } from "../utils/copy";
 import { pluckFromObjectsArray, parseUrl } from "../utils/extract";
 import { alphabetizeArrayOfObjects } from "../utils/sort";
 import { deleteEntity } from "../utils/requests";
-import { get, set } from "lodash";
+import get from "lodash/get.js";
+import set from "lodash/set.js";
 
 let Details = {
   getErrors(args) {

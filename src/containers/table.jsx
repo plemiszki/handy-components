@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import Index from './modules/index.js'
-import { orderBy } from 'lodash'
+import orderBy from 'lodash/orderBy.js'
 import { commonSort } from './utils/sort.js'
 import Common from './modules/common.jsx'
 import { titleCase } from './utils/convert.js'
