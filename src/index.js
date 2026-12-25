@@ -42,7 +42,7 @@ import { deepCopy } from './containers/utils/copy'
 import { pluckFromObjectsArray, parseUrl } from './containers/utils/extract'
 import { todayDMY, rearrangeFields } from './containers/utils/misc'
 import { removeFromArray } from './containers/utils/mutate'
-import { resetNiceSelect, setUpNiceSelect } from './containers/utils/nice-select'
+import { destroyNiceSelect, resetNiceSelect, setUpNiceSelect } from './containers/utils/nice-select'
 import { fetchEntity, fetchEntities, createEntity, updateEntity, deleteEntity, getCsrfToken, sendRequest } from './containers/utils/requests.js'
 import { alphabetizeArrayOfObjects, commonSort, sortArrayOfObjects } from './containers/utils/sort'
 
@@ -101,6 +101,7 @@ export {
   rearrangeFields,
   removeFinanceSymbols,
   removeFromArray,
+  destroyNiceSelect,
   resetNiceSelect,
   SaveButton,
   SearchBar,

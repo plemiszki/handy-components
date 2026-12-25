@@ -7,7 +7,7 @@ import { titleCase } from './utils/convert.js'
 import { stringIsDate, stringIsNumber } from './utils/compare.js'
 import { stringifyDate } from './utils/convert.js'
 import { removeFromArray } from './utils/mutate.js'
-import { setUpNiceSelect } from './utils/nice-select.js'
+import { destroyNiceSelect, setUpNiceSelect } from './utils/nice-select.js'
 import GrayedOut from './grayed-out.jsx'
 import Spinner from './spinner.jsx'
 import Button from './button.jsx'
@@ -132,9 +132,7 @@ export default class SearchCriteria extends Component {
       criteria[field.name] = this.initializeObject(field);
     } else {
       if (this.niceSelectRequired()) {
-        let $dropDowns = $(fieldDropdownSelector);
-        $dropDowns.niceSelect('destroy');
-        $dropDowns.unbind('change');
+        destroyNiceSelect({ selector: fieldDropdownSelector });
       }
       delete criteria[field.name];
     }

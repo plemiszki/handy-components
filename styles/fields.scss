@@ -33,6 +33,11 @@
     line-height: 17px;
   }
 
+  // nice-select2 hides each select it replaces with this class
+  .hidden-select {
+    display: none;
+  }
+
   .nice-select {
     font-size: inherit;
     line-height: inherit;
