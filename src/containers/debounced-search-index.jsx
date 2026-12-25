@@ -46,7 +46,7 @@ export default function DebouncedSearchIndex(props) {
     entityName,
     header,
     includeNewButton,
-    includeExportButton, // exports every entity, through POST /api/<directory>/export
+    includeExportButton, // exports the entities matching the search and filter, through POST /api/<directory>/export
     includeSearchBar = true,
     modalDimensions,
     modalRows,
@@ -147,17 +147,23 @@ export default function DebouncedSearchIndex(props) {
     setPage(1);
   };
 
+  // what's shown, whatever the page: the `data` params, the filter, the search and the
+  // sort. The index request adds the page; the export sends just this.
+  const query = {
+    ...data,
+    ...filterValues,
+    search,
+    orderBy: orderColumn.dbName || snakeCase(orderColumn.name),
+    orderDir: orderColumn.sortDir || "asc",
+  };
+
   useEffect(() => {
     // a slow response for an earlier search or page mustn't replace a newer one
     let stale = false;
     setSpinner(true);
-    const order = {
-      orderBy: orderColumn.dbName || snakeCase(orderColumn.name),
-      orderDir: orderColumn.sortDir || "asc",
-    };
     fetchEntities({
       directory,
-      data: { ...data, ...filterValues, search, page, perPage, ...order },
+      data: { ...query, page, perPage },
     }).then((response) => {
       if (stale) return;
       const { [arrayName]: pageEntities, pagination, ...extras } = response;
@@ -178,13 +184,13 @@ export default function DebouncedSearchIndex(props) {
     setReloads((count) => count + 1);
   };
 
-  // exports every entity matching the `data` params (not just the search results),
-  // then shows the job's progress; the browser downloads the file when it's done
+  // exports every entity matching the search and filter (on every page, not just this
+  // one), then shows the job's progress; the browser downloads the file when it's done
   const clickExport = () => {
     setSpinner(true);
     sendRequest(`/api/${directory}/export`, {
       method: "POST",
-      data,
+      data: query,
     }).then((response) => {
       setSpinner(false);
       startJob(response.job);
@@ -192,7 +198,7 @@ export default function DebouncedSearchIndex(props) {
   };
 
   const addText = addButtonText || `Add ${titleCase(entityName)}`;
-  const exportText = `Export All ${titleCase(entityNamePlural)}`;
+  const exportText = `Export ${titleCase(entityNamePlural)}`;
 
   // Until the first page arrives, just a spinner, centered in the nearest positioned
   // ancestor (in film-manager, the page's column). Later requests gray out the table
