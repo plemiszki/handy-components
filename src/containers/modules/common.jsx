@@ -1,5 +1,5 @@
 import React from "react";
-import Modal from "react-modal";
+import JobModal from "../job-modal.jsx";
 
 const Common = {
   changeState(property, value) {
@@ -201,124 +201,15 @@ const Common = {
     }
   },
 
-  renderJobModal: function (job, options = {}) {
-    if (job) {
-      const showErrorsModal =
-        job.status === "failed" ||
-        (job.status === "success" && job.metadata.useErrorsModalOnSuccess);
-      const showSuccessMessageModal =
-        job.status === "success" && job.metadata.showSuccessMessageModal;
-      if (showErrorsModal) {
-        return (
-          <Modal
-            isOpen={this.state.jobModalOpen}
-            onRequestClose={Common.closeModals.bind(this)}
-            contentLabel="Modal"
-            style={Common.jobErrorsModalStyles()}
-          >
-            <div className="errors-modal">
-              <h1>{this.state.job.firstLine}</h1>
-              {this.state.job.errorsText.split("\n").map((error, index) => {
-                var greenClass = "";
-                if (error.substr(error.length - 3) === " :)") {
-                  greenClass = " green";
-                  error = error.substr(0, error.length - 3);
-                }
-                return (
-                  <div key={index} className={`error${greenClass}`}>
-                    {error}
-                  </div>
-                );
-              })}
-            </div>
-            <style jsx>{`
-              h1 {
-                color: #2c2f33;
-                font-family: "TeachableSans-SemiBold";
-                font-size: 20px;
-                line-height: 27px;
-                max-width: 350px;
-                margin: auto;
-                margin-bottom: 10px;
-              }
-              .error {
-                font-size: 14px;
-                line-height: 22px;
-                background: pink;
-                border: solid 1px red;
-                border-radius: 5px;
-                padding: 3px;
-                margin-bottom: 5px;
-                color: black;
-              }
-              .error.green {
-                background: lightgreen;
-                border: solid 1px green;
-              }
-            `}</style>
-          </Modal>
-        );
-      } else if (showSuccessMessageModal) {
-        return (
-          <Modal
-            isOpen={this.state.jobModalOpen}
-            contentLabel="Modal"
-            style={Common.jobSuccessModalStyles()}
-          >
-            <div>
-              <h1>{this.state.job.firstLine}</h1>
-              <a onClick={Common.closeModals.bind(this)}>OK</a>
-            </div>
-            <style jsx>{`
-              h1 {
-                color: #2c2f33;
-                font-family: "TeachableSans-SemiBold";
-                font-size: 20px;
-                line-height: 27px;
-                max-width: none;
-                margin: auto;
-                margin-bottom: 20px;
-              }
-              a {
-                display: inline-block;
-                text-align: center;
-                font-size: 12px;
-                border-radius: 100px;
-                font-family: "TeachableSans-Bold";
-                padding: 15px 40px;
-                user-select: none;
-                color: white;
-                background-color: var(--button-color);
-                cursor: pointer;
-              }
-              a:hover {
-                background-color: var(--highlight-color);
-              }
-            `}</style>
-          </Modal>
-        );
-      } else {
-        return (
-          <Modal
-            isOpen={this.state.jobModalOpen}
-            contentLabel="Modal"
-            style={Common.jobModalStyles()}
-          >
-            <div className="jobs-modal">
-              {Common.renderSpinner(true, {
-                styles: { top: "calc(35% - 45px)" },
-              })}
-              <div className="first-line">{job.firstLine}</div>
-              <div
-                className={"second-line" + (job.secondLine ? "" : " hidden")}
-              >
-                ({job.currentValue || 0} of {job.totalValue || 0})
-              </div>
-            </div>
-          </Modal>
-        );
-      }
-    }
+  // the job modal for a class component, from its state (see updateJobModal)
+  renderJobModal: function (job) {
+    return (
+      <JobModal
+        job={job}
+        isOpen={this.state.jobModalOpen}
+        onClose={Common.closeModals.bind(this)}
+      />
+    );
   },
 
   renderSpinner: (visible, args = {}) => {

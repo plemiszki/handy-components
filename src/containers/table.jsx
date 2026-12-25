@@ -73,9 +73,11 @@ export default function Table({
 	fixed = false,
 	links = true,
 	marginBottom,
+	onClickHeader,
 	rows,
 	searchText,
 	sortable: tableSortable = true,
+	sortedColumn,
 	style = {},
 	styleIf,
 	test,
@@ -110,6 +112,14 @@ export default function Table({
 		tableSortable = false;
 	}
 
+	// Sorted by the server: with onClickHeader, the table highlights the column named
+	// `sortedColumn`, calls onClickHeader(column) when a header is clicked, and keeps the rows
+	// in the order it's given.
+	const serverSorted = Boolean(onClickHeader)
+	const activeColumn = serverSorted
+		? (mappedColumns.find(column => column.name === sortedColumn) || mappedColumns[0])
+		: searchColumn
+
 	const standardIndexSort = (entity) => {
     const searchProperty = searchColumn.sortColumn || searchColumn.name
     return commonSort(searchProperty, entity, searchColumn)
@@ -141,8 +151,8 @@ export default function Table({
 									return (
 										<th key={ columnIndex } style={ columnWidth(column, defaultColumnWidth) } className={ className }>
 											<div
-												className={ Index.sortClass(name, searchColumn) }
-												onClick={ () => { setSearchColumn(column) } }
+												className={ Index.sortClass(name, activeColumn) }
+												onClick={ () => { serverSorted ? onClickHeader(column) : setSearchColumn(column) } }
 											>
 												{ headerText }
 											</div>
@@ -160,7 +170,7 @@ export default function Table({
 					</thead>
 					<tbody>
 						<tr><td></td></tr>
-						{ ((tableSortable || alphabetize) ? orderedRows : filteredRows).concat(totalRow(mappedColumns, rows)).map((row, rowIndex) => {
+						{ ((!serverSorted && (tableSortable || alphabetize)) ? orderedRows : filteredRows).concat(totalRow(mappedColumns, rows)).map((row, rowIndex) => {
 							const { isTotalRow } = row;
 							return (
 								<tr key={ rowIndex } className={ isTotalRow && 'total-row no-hover' } style={ getStyle(styleIf, row) }>

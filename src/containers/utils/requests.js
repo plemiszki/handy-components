@@ -43,6 +43,20 @@ export const fetchEntity = (args = {}) => {
     return fetch(`/api/${directory}/${id}`).then(data => data.json())
 }
 
+// the query string for `data`, with its keys in snake_case. An array becomes one
+// `key[]` param per item (which Rails reads as an array); an empty one is left out.
+const queryString = (data) => {
+    const params = new URLSearchParams();
+    Object.entries(convertObjectKeysToUnderscore(data)).forEach(([key, value]) => {
+        if (Array.isArray(value)) {
+            value.forEach((item) => params.append(`${key}[]`, item));
+        } else {
+            params.append(key, value);
+        }
+    });
+    return params;
+}
+
 export const fetchEntities = (args = {}) => {
     const {
         directory = parseUrl()[0],
@@ -50,7 +64,7 @@ export const fetchEntities = (args = {}) => {
     } = args;
     let url = `/api/${directory}`;
     if (data) {
-        url = `${url}?${new URLSearchParams(convertObjectKeysToUnderscore(data))}`
+        url = `${url}?${queryString(data)}`
     }
     return fetch(url).then(data => data.json())
 }
