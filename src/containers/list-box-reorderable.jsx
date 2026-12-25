@@ -2,6 +2,7 @@ import React from "react";
 import OutlineButton from "./outline-button";
 import { sortArrayOfObjects } from "./utils/sort";
 import { titleCase, hyphenCase } from "./utils/convert";
+import { addClass, removeClass } from "./utils/dom";
 
 export default function ListBoxReorderable(props) {
   const {
@@ -18,7 +19,7 @@ export default function ListBoxReorderable(props) {
   const entityNamePlural = entityNamePluralArgument || `${entityName}s`;
 
   const mouseDownHandle = (e) => {
-    $("*").addClass("grabbing");
+    addClass("*", "grabbing");
     let li = e.target.parentElement;
     li.classList.add("grabbed-element");
     let ul = e.target.parentElement.parentElement;
@@ -26,7 +27,7 @@ export default function ListBoxReorderable(props) {
   };
 
   const mouseUpHandle = (e) => {
-    $("*").removeClass("grabbing");
+    removeClass("*", "grabbing");
     let li = e.target.parentElement;
     li.classList.remove("grabbed-element");
     let ul = e.target.parentElement.parentElement;

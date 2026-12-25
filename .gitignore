@@ -6,3 +6,6 @@
 /node_modules/*
 
 *.swp
+
+# Package tarballs from `npm pack`
+*.tgz

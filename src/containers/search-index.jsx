@@ -9,6 +9,7 @@ import Button from './button'
 import { titleCase } from './utils/convert'
 
 import { convertObjectKeysToUnderscore, stringifyFullDate } from './utils/convert'
+import { toQueryString } from './utils/query-string'
 
 export default class SearchIndex extends Component {
 
@@ -84,7 +85,7 @@ export default class SearchIndex extends Component {
       orderDir: orderByDir,
       searchCriteria: serverSearchCriteria,
     }
-    fetch(`/api/${directory}?${$.param(convertObjectKeysToUnderscore(queryParams))}`)
+    fetch(`/api/${directory}?${toQueryString(convertObjectKeysToUnderscore(queryParams))}`)
       .then(data => data.json())
       .then((response) => {
         const { morePages, pageNumbers } = response;
@@ -153,7 +154,7 @@ export default class SearchIndex extends Component {
       order_dir: orderByColumn.sortDir || 'asc',
       search_criteria: convertObjectKeysToUnderscore(searchCriteria),
     }
-    fetch(`/api/${directory}/export?${$.param(queryParams)}`)
+    fetch(`/api/${directory}/export?${toQueryString(queryParams)}`)
       .then(data => data.json())
       .then((response) => {
         this.setState({

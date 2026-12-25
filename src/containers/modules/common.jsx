@@ -1,4 +1,3 @@
-import $ from "jquery";
 import React from "react";
 import Modal from "react-modal";
 
@@ -472,10 +471,12 @@ const Common = {
     if (job) {
       if (job.status === "running" && !this.state.updateJobInterval) {
         const updateJobInterval = window.setInterval(() => {
-          $.ajax({
-            url: `/api/jobs/${job.id}`,
-            method: "GET",
-            success: (response) => {
+          // failed requests are skipped, and the next tick tries again
+          fetch(`/api/jobs/${job.id}`)
+            .then((response) => (response.ok ? response.json() : null))
+            .catch(() => null)
+            .then((response) => {
+              if (!response) return;
               const { job } = response;
               const jobFinished = job.status != "running";
               if (jobFinished) {
@@ -487,8 +488,7 @@ const Common = {
                   job,
                 });
               }
-            },
-          });
+            });
         }, 1500);
         this.setState({
           updateJobInterval,

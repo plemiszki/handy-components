@@ -1,4 +1,3 @@
-import $ from "jquery";
 import React from "react";
 import ModalSelect from "../modal-select.jsx";
 import Common from "./common.jsx";
@@ -64,7 +63,7 @@ let Details = {
 
     // what is the new value of the property?
     let newValue;
-    if ($(input).is("select")) {
+    if (input.tagName === "SELECT") {
       newValue = convertTFStringsToBoolean(input.value);
     } else if (input.type === "checkbox") {
       newValue = input.checked;
