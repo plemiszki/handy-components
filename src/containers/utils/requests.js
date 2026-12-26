@@ -1,6 +1,7 @@
 import { parseUrl } from './extract'
 import { snakeCase } from 'change-case'
 import { convertObjectKeysToUnderscore, stringifyJSONFields } from './convert'
+import { toQueryString } from './query-string'
 
 const validateArgs = ({ args, requiredArgs, prefix }) => {
     requiredArgs.forEach(requiredArg => {
@@ -43,20 +44,6 @@ export const fetchEntity = (args = {}) => {
     return fetch(`/api/${directory}/${id}`).then(data => data.json())
 }
 
-// the query string for `data`, with its keys in snake_case. An array becomes one
-// `key[]` param per item (which Rails reads as an array); an empty one is left out.
-const queryString = (data) => {
-    const params = new URLSearchParams();
-    Object.entries(convertObjectKeysToUnderscore(data)).forEach(([key, value]) => {
-        if (Array.isArray(value)) {
-            value.forEach((item) => params.append(`${key}[]`, item));
-        } else {
-            params.append(key, value);
-        }
-    });
-    return params;
-}
-
 export const fetchEntities = (args = {}) => {
     const {
         directory = parseUrl()[0],
@@ -64,7 +51,9 @@ export const fetchEntities = (args = {}) => {
     } = args;
     let url = `/api/${directory}`;
     if (data) {
-        url = `${url}?${queryString(data)}`
+        // nested like jQuery's $.param, which Rails reads: arrays as key[], objects as
+        // key[field] (e.g. search_criteria[film][value])
+        url = `${url}?${toQueryString(convertObjectKeysToUnderscore(data))}`
     }
     return fetch(url).then(data => data.json())
 }

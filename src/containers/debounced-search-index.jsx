@@ -57,6 +57,14 @@ export default function DebouncedSearchIndex(props) {
     filterModalDimensions = { width: 1000, height: 420 },
     links = true, // false: the rows don't link to the entities' pages
     defaultSortColumn, // the name of the column to sort by at first (default: the first)
+    // the param the filter's values go under (e.g. "searchCriteria", for a
+    // SearchCriteria filter); without it they're params of their own
+    filterParam,
+    filterRows, // a SearchCriteria filter's rows of fields, which set its modal's height
+    preserveFilter, // keep the applied filter (in localStorage) for the next visit
+    // on a page with other sections: the first load's spinner gets a box of its own,
+    // instead of covering the page's column
+    embedded,
   } = props;
 
   const entityNamePlural = props.entityNamePlural || `${entityName}s`;
@@ -78,9 +86,10 @@ export default function DebouncedSearchIndex(props) {
   const [searchText, setSearchText] = useState(""); // what's in the search box
   const [search, setSearch] = useState(""); // what was last searched for
   const [page, setPage] = useState(1);
-  const [orderColumnName, setOrderColumnName] = useState(
-    defaultSortColumn || columns[0].name,
-  );
+  const firstSortColumn =
+    columns.find((column) => column.name === defaultSortColumn) || columns[0];
+  const [orderColumnName, setOrderColumnName] = useState(firstSortColumn.name);
+  const [orderDir, setOrderDir] = useState(firstSortColumn.sortDir || "asc");
   const [pageCount, setPageCount] = useState(1);
   const [reloads, setReloads] = useState(0); // bumped to fetch the current page again
   const [loaded, setLoaded] = useState(false); // the first page has arrived
@@ -90,7 +99,15 @@ export default function DebouncedSearchIndex(props) {
   // alternate lengths, audio tracks and subtitles)
   const [responseExtras, setResponseExtras] = useState({});
   // the filter's applied values, set when the filter closes
-  const [filterValues, setFilterValues] = useState({});
+  const storageKey = `${entityNamePlural}Filter`;
+  const [filterValues, setFilterValues] = useState(() => {
+    if (!preserveFilter) return {};
+    try {
+      return JSON.parse(localStorage.getItem(storageKey)) || {};
+    } catch {
+      return {};
+    }
+  });
   const { startJob, jobModalProps } = useJob();
 
   // Children: the form for a new entity is the one with an `initialEntity` prop (as in
@@ -120,11 +137,18 @@ export default function DebouncedSearchIndex(props) {
     setFilterValues(values);
     setPage(1);
     closeFilter();
+    if (preserveFilter) {
+      localStorage.setItem(storageKey, JSON.stringify(values));
+    }
   };
+  // a SearchCriteria filter (it has `fields`) also needs its rows, and the entities'
+  // name, to fetch the options for its modal fields from /api/<entities>/new
+  const isSearchCriteria = Boolean(filterChild && filterChild.props.fields);
   const filter =
     filterChild &&
     React.cloneElement(filterChild, {
       ...responseExtras,
+      ...(isSearchCriteria ? { rows: filterRows, entityNamePlural } : {}),
       values: filterValues,
       onClose: applyFilter,
     });
@@ -144,10 +168,14 @@ export default function DebouncedSearchIndex(props) {
   const orderColumn =
     columns.find((column) => column.name === orderColumnName) || columns[0];
 
-  // sort by a column, from the first page
+  // sort by a column, from the first page; clicking the sorted column reverses it
   const clickHeader = (column) => {
-    if (column.name === orderColumnName) return;
-    setOrderColumnName(column.name);
+    if (column.name === orderColumnName) {
+      setOrderDir((dir) => (dir === "asc" ? "desc" : "asc"));
+    } else {
+      setOrderColumnName(column.name);
+      setOrderDir(column.sortDir || "asc");
+    }
     setPage(1);
   };
 
@@ -155,10 +183,10 @@ export default function DebouncedSearchIndex(props) {
   // sort. The index request adds the page; the export sends just this.
   const query = {
     ...data,
-    ...filterValues,
+    ...(filterParam ? { [filterParam]: filterValues } : filterValues),
     search,
     orderBy: orderColumn.dbName || snakeCase(orderColumn.name),
-    orderDir: orderColumn.sortDir || "asc",
+    orderDir,
   };
 
   useEffect(() => {
@@ -181,7 +209,7 @@ export default function DebouncedSearchIndex(props) {
     return () => {
       stale = true;
     };
-  }, [search, page, orderColumnName, filterValues, reloads]);
+  }, [search, page, orderColumnName, orderDir, filterValues, reloads]);
 
   const reload = () => {
     setNewEntityModalOpen(false);
@@ -209,12 +237,16 @@ export default function DebouncedSearchIndex(props) {
   // and show the spinner over it.
   if (!loaded) {
     return (
-      <div className="initial-load">
+      <div className={`initial-load${embedded ? " embedded" : ""}`}>
         <Progress visible={true} />
         <style jsx>{`
           .initial-load {
             position: absolute;
             inset: 0;
+          }
+          .initial-load.embedded {
+            position: relative;
+            height: 200px;
           }
         `}</style>
       </div>
@@ -331,7 +363,11 @@ export default function DebouncedSearchIndex(props) {
           isOpen={filterModalOpen}
           onRequestClose={closeFilter}
           contentLabel="Filter"
-          style={filterModalStyles(filterModalDimensions)}
+          style={
+            isSearchCriteria
+              ? Common.searchModalStyles(filterModalDimensions, filterRows)
+              : filterModalStyles(filterModalDimensions)
+          }
         >
           {filter}
         </Modal>
@@ -347,6 +383,14 @@ export default function DebouncedSearchIndex(props) {
            divider as the first row's text is below it (22px) */
         .debounced-search-index :global(thead th) {
           padding-bottom: 19px;
+          white-space: nowrap; /* each column is at least as wide as its header */
+        }
+        /* a minimum gap between columns: they still size to their content, but on
+           a wide table (e.g. bookings) the browser shrinks them down to it, and
+           without this the values in neighboring columns run together */
+        .debounced-search-index :global(th:not(:last-child)),
+        .debounced-search-index :global(td:not(:last-child)) {
+          padding-right: 30px;
         }
         .header-row {
           display: flex;

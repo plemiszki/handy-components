@@ -12,6 +12,9 @@ import GrayedOut from './grayed-out.jsx'
 import Spinner from './spinner.jsx'
 import Button from './button.jsx'
 
+// The fields of a search, in a modal. As SearchIndex's child it gets `criteria` and
+// `callback`; as DebouncedSearchIndex's filter it gets `values` and `onClose`. Either
+// way it edits its own copy and hands the validated criteria back on Search.
 export default class SearchCriteria extends Component {
 
   constructor(props) {
@@ -19,14 +22,19 @@ export default class SearchCriteria extends Component {
 
     this.state = {
       criteria: {},
-      buttonText: (Object.keys(this.props.criteria).length > 0 ? 'Update Search' : 'Search')
+      buttonText: (Object.keys(this.appliedCriteria()).length > 0 ? 'Update Search' : 'Search')
     };
   }
 
+  appliedCriteria() {
+    return this.props.values || this.props.criteria || {};
+  }
+
   componentDidMount() {
-    if (this.props.criteria) {
+    if (this.props.values || this.props.criteria) {
       this.setState({
-        criteria: this.props.criteria
+        // a copy: editing the fields mustn't change the applied criteria until Search
+        criteria: structuredClone(this.appliedCriteria())
       }, () => {
         this.setupNiceSelectIfNeeded();
       });
@@ -101,7 +109,7 @@ export default class SearchCriteria extends Component {
 
   clickSearch() {
     let validatedCriteria = this.validateCriteria(this.state.criteria);
-    this.props.callback.call(this, validatedCriteria);
+    (this.props.onClose || this.props.callback).call(this, validatedCriteria);
   }
 
   updateField(e) {
