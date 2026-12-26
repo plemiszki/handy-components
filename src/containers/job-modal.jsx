@@ -1,6 +1,7 @@
 import React from 'react'
 import Modal from 'react-modal'
 import Common from './modules/common.jsx'
+import Progress from './progress.jsx'
 
 // The modal for a background job: a spinner and progress while it runs, then the
 // errors (if it failed, or succeeded with `metadata.useErrorsModalOnSuccess`) or a
@@ -117,9 +118,8 @@ export default function JobModal({ job, isOpen, onClose }) {
       style={Common.jobModalStyles()}
     >
       <div className="jobs-modal">
-        {Common.renderSpinner(true, {
-          styles: { top: 'calc(35% - 45px)' },
-        })}
+        {/* centered at the old spinner's height, above the text */}
+        <Progress visible={true} styles={{ top: 'calc(35% - 30px)' }} />
         <div className="first-line">{job.firstLine}</div>
         <div className={'second-line' + (job.secondLine ? '' : ' hidden')}>
           ({job.currentValue || 0} of {job.totalValue || 0})
