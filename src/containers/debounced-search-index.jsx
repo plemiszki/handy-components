@@ -55,6 +55,8 @@ export default function DebouncedSearchIndex(props) {
     perPage = 14,
     debounceDelay = 300,
     filterModalDimensions = { width: 1000, height: 420 },
+    links = true, // false: the rows don't link to the entities' pages
+    defaultSortColumn, // the name of the column to sort by at first (default: the first)
   } = props;
 
   const entityNamePlural = props.entityNamePlural || `${entityName}s`;
@@ -76,7 +78,9 @@ export default function DebouncedSearchIndex(props) {
   const [searchText, setSearchText] = useState(""); // what's in the search box
   const [search, setSearch] = useState(""); // what was last searched for
   const [page, setPage] = useState(1);
-  const [orderColumnName, setOrderColumnName] = useState(columns[0].name);
+  const [orderColumnName, setOrderColumnName] = useState(
+    defaultSortColumn || columns[0].name,
+  );
   const [pageCount, setPageCount] = useState(1);
   const [reloads, setReloads] = useState(0); // bumped to fetch the current page again
   const [loaded, setLoaded] = useState(false); // the first page has arrived
@@ -297,6 +301,7 @@ export default function DebouncedSearchIndex(props) {
             searchText=""
             sortedColumn={orderColumnName}
             onClickHeader={clickHeader}
+            links={links}
             urlPrefix={snakeCase(entityNamePlural)}
           />
           <PageLinks
