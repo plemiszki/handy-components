@@ -11,6 +11,7 @@ import FilterAltOffIcon from "@mui/icons-material/FilterAltOff";
 import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 import JobModal from "./job-modal.jsx";
+import NestedHeader from "./nested-header.jsx";
 import Progress from "./progress.jsx";
 import GrayedOut from "./grayed-out.jsx";
 import Table from "./table.jsx";
@@ -45,6 +46,10 @@ export default function DebouncedSearchIndex(props) {
     children,
     entityName,
     header,
+    // pages above this one, as links before the header with chevrons between them
+    // (see NestedHeader): [{ label, href }]
+    headerParents,
+    linkComponent, // renders headerParents' links, with `to` (e.g. react-router's Link)
     includeNewButton,
     includeExportButton, // exports the entities matching the search and filter, through POST /api/<directory>/export
     includeSearchBar = true,
@@ -258,7 +263,17 @@ export default function DebouncedSearchIndex(props) {
       {/* the heading, search bar and icons share the search bar's height and are
           centered on it; the search bar's bottom margin spaces the row from the table */}
       <div className="header-row">
-        <h1>{header || titleCase(entityNamePlural)}</h1>
+        <h1>
+          {headerParents ? (
+            <NestedHeader
+              parents={headerParents}
+              text={header || titleCase(entityNamePlural)}
+              linkComponent={linkComponent}
+            />
+          ) : (
+            header || titleCase(entityNamePlural)
+          )}
+        </h1>
         {includeSearchBar && (
           <SearchBar
             onChange={(e) => {

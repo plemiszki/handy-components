@@ -17,6 +17,7 @@ import ListEntry from './containers/list-entry.jsx'
 import Message from './containers/message.jsx'
 import ModalMessage from './containers/modal-message.jsx'
 import ModalSelect from './containers/modal-select.jsx'
+import NestedHeader from './containers/nested-header.jsx'
 import OutlineButton from './containers/outline-button.jsx'
 import Progress from './containers/progress.jsx'
 import WarningBox from './containers/warning-box.jsx'
@@ -99,6 +100,7 @@ export {
   ModalSelect,
   ModalSelectStyles,
   MONTHS,
+  NestedHeader,
   objectsAreEqual,
   ordinatize,
   OutlineButton,
