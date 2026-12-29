@@ -17,7 +17,7 @@ import C from "@mui/icons-material/FilterAltOff";
 import w from "@mui/icons-material/ChevronLeft";
 import T from "@mui/icons-material/ChevronRight";
 import E from "lodash/orderBy.js";
-import { DndContext as D, KeyboardSensor as O, PointerSensor as k, closestCenter as A, useSensor as ee, useSensors as te } from "@dnd-kit/core";
+import { DndContext as D, KeyboardSensor as ee, PointerSensor as O, closestCenter as k, useSensor as A, useSensors as te } from "@dnd-kit/core";
 import { SortableContext as j, arrayMove as M, sortableKeyboardCoordinates as N, useSortable as P, verticalListSortingStrategy as F } from "@dnd-kit/sortable";
 import { restrictToParentElement as ne, restrictToVerticalAxis as re } from "@dnd-kit/modifiers";
 import { CSS as ie } from "@dnd-kit/utilities";
@@ -1491,13 +1491,13 @@ function tr({ alphabetize: e, clickDelete: t, clickEdit: n, clickRow: r, columns
 		return e;
 	}, []);
 	t && !T.find((e) => e.isDeleteButton) && T.push({ isDeleteButton: !0 });
-	let [D, O] = a(s ? T.find((e) => e.name === s) : T[0]);
+	let [D, ee] = a(s ? T.find((e) => e.name === s) : T[0]);
 	T.length === 1 && (v = !1);
-	let k = !!h, A = k ? T.find((e) => e.name === y) || T[0] : D, ee = (e) => ce(D.sortColumn || D.name, e, D), te = L.filterSearchText({
+	let O = !!h, k = O ? T.find((e) => e.name === y) || T[0] : D, A = (e) => ce(D.sortColumn || D.name, e, D), te = L.filterSearchText({
 		entities: g,
 		text: _,
 		property: D.name
-	}), j = E(te, [ee.bind(this)], D.sortDir || "asc");
+	}), j = E(te, [A.bind(this)], D.sortDir || "asc");
 	return /* @__PURE__ */ u(c, { children: [/* @__PURE__ */ l("div", {
 		className: H.dynamic([["160235010", [f ? "fixed" : "auto"]]]) + " horizontal-scroll",
 		children: /* @__PURE__ */ u("table", {
@@ -1515,9 +1515,9 @@ function tr({ alphabetize: e, clickDelete: t, clickEdit: n, clickRow: r, columns
 							className: H.dynamic([["160235010", [f ? "fixed" : "auto"]]]) + " " + (u || ""),
 							children: /* @__PURE__ */ l("div", {
 								onClick: () => {
-									k ? h(e) : O(e);
+									O ? h(e) : ee(e);
 								},
-								className: H.dynamic([["160235010", [f ? "fixed" : "auto"]]]) + " " + (L.sortClass(n, A) || ""),
+								className: H.dynamic([["160235010", [f ? "fixed" : "auto"]]]) + " " + (L.sortClass(n, k) || ""),
 								children: c
 							})
 						}, t) : /* @__PURE__ */ l("th", {
@@ -1532,14 +1532,14 @@ function tr({ alphabetize: e, clickDelete: t, clickEdit: n, clickRow: r, columns
 				children: [/* @__PURE__ */ l("tr", {
 					className: H.dynamic([["160235010", [f ? "fixed" : "auto"]]]),
 					children: /* @__PURE__ */ l("td", { className: H.dynamic([["160235010", [f ? "fixed" : "auto"]]]) })
-				}), (!k && (v || e) ? j : te).concat(er(T, g)).map((e, i) => {
+				}), (!O && (v || e) ? j : te).concat(er(T, g)).map((e, i) => {
 					let { isTotalRow: a } = e;
 					return /* @__PURE__ */ l("tr", {
 						style: dn(x, e),
 						className: H.dynamic([["160235010", [f ? "fixed" : "auto"]]]) + " " + (a && "total-row no-hover" || ""),
 						children: T.map((o, s) => {
-							let { bold: c, boldIf: d, buttonText: m, clickButton: h, clickSwitch: g, displayFunction: _, isButton: v, isDeleteButton: y, isEditButton: b, isSwitch: x, switchChecked: S, switchDisabled: T = (e) => !1, name: E, redIf: D, displayIf: O, useArrows: k, arrowsIf: A, clickLeft: ee, clickRight: te, centered: j } = o;
-							if (O && !O(e)) return /* @__PURE__ */ l("td", { className: H.dynamic([["160235010", [f ? "fixed" : "auto"]]]) }, s);
+							let { bold: c, boldIf: d, buttonText: m, clickButton: h, clickSwitch: g, displayFunction: _, isButton: v, isDeleteButton: y, isEditButton: b, isSwitch: x, switchChecked: S, switchDisabled: T = (e) => !1, name: E, redIf: D, displayIf: ee, useArrows: O, arrowsIf: k, clickLeft: A, clickRight: te, centered: j } = o;
+							if (ee && !ee(e)) return /* @__PURE__ */ l("td", { className: H.dynamic([["160235010", [f ? "fixed" : "auto"]]]) }, s);
 							let M = [];
 							(a || c || d && d(e)) && M.push("bold"), D && D(e) && M.push("red"), j && M.push("text-center");
 							let N = M.join(" "), P = _ ? _(e) : e[E];
@@ -1574,7 +1574,7 @@ function tr({ alphabetize: e, clickDelete: t, clickEdit: n, clickRow: r, columns
 									height: 24,
 									circleSize: 16
 								})
-							}, s) : k || A && A(e) ? /* @__PURE__ */ l("td", {
+							}, s) : O || k && k(e) ? /* @__PURE__ */ l("td", {
 								className: H.dynamic([["160235010", [f ? "fixed" : "auto"]]]) + " " + (N || ""),
 								children: /* @__PURE__ */ u("div", {
 									"data-test": `${i}-${s}`,
@@ -1582,7 +1582,7 @@ function tr({ alphabetize: e, clickDelete: t, clickEdit: n, clickRow: r, columns
 									children: [
 										/* @__PURE__ */ l("div", {
 											onClick: () => {
-												ee(e);
+												A(e);
 											},
 											className: H.dynamic([["160235010", [f ? "fixed" : "auto"]]]) + " arrow left-arrow"
 										}),
@@ -1710,8 +1710,8 @@ function or(e) {
 	let { children: t, entityName: n, header: r, headerParents: i, linkComponent: s, includeNewButton: c, includeExportButton: d, includeSearchBar: p = !0, modalDimensions: h, modalRows: g, addButtonText: _, data: v, perPage: w = 14, debounceDelay: T = 300, filterModalDimensions: E = {
 		width: 1e3,
 		height: 420
-	}, links: D = !0, defaultSortColumn: O, filterParam: k, filterRows: A, preserveFilter: ee, embedded: te } = e, j = e.entityNamePlural || `${n}s`, M = e.directory || m(j), N = f(j), P = e.columns.map((e) => typeof e == "string" ? { name: e } : e), [F, ne] = a(!0), [re, ie] = a([]), [ae, L] = a(""), [R, ce] = a(""), [le, z] = a(1), de = P.find((e) => e.name === O) || P[0], [B, V] = a(de.name), [et, W] = a(de.sortDir || "asc"), [tt, nt] = a(1), [rt, it] = a(0), [K, q] = a(!1), [at, J] = a(!1), [ot, st] = a(!1), [lt, dt] = a({}), en = `${j}Filter`, [X, Z] = a(() => {
-		if (!ee) return {};
+	}, links: D = !0, defaultSortColumn: ee, filterParam: O, filterRows: k, preserveFilter: A, embedded: te } = e, j = e.entityNamePlural || `${n}s`, M = e.directory || m(j), N = f(j), P = e.columns.map((e) => typeof e == "string" ? { name: e } : e), [F, ne] = a(!0), [re, ie] = a([]), [ae, L] = a(""), [R, ce] = a(""), [le, z] = a(1), de = P.find((e) => e.name === ee) || P[0], [B, V] = a(de.name), [et, W] = a(de.sortDir || "asc"), [tt, nt] = a(1), [rt, it] = a(0), [K, q] = a(!1), [at, J] = a(!1), [ot, st] = a(!1), [lt, dt] = a({}), en = `${j}Filter`, [X, Z] = a(() => {
+		if (!A) return {};
 		try {
 			return JSON.parse(localStorage.getItem(en)) || {};
 		} catch {
@@ -1724,11 +1724,11 @@ function or(e) {
 			dr();
 		}
 	}), on = () => st(!0), sn = () => st(!1), un = (e) => {
-		Z(e), z(1), sn(), ee && localStorage.setItem(en, JSON.stringify(e));
+		Z(e), z(1), sn(), A && localStorage.setItem(en, JSON.stringify(e));
 	}, dn = !!($ && $.props.fields), er = $ && U.cloneElement($, {
 		...lt,
 		...dn ? {
-			rows: A,
+			rows: k,
 			entityNamePlural: j
 		} : {},
 		values: X,
@@ -1746,7 +1746,7 @@ function or(e) {
 		e.name === B ? W((e) => e === "asc" ? "desc" : "asc") : (V(e.name), W(e.sortDir || "asc")), z(1);
 	}, ur = {
 		...v,
-		...k ? { [k]: X } : X,
+		...O ? { [O]: X } : X,
 		search: R,
 		orderBy: sr.dbName || m(sr.name),
 		orderDir: et
@@ -1887,7 +1887,7 @@ function or(e) {
 				isOpen: ot,
 				onRequestClose: sn,
 				contentLabel: "Filter",
-				style: dn ? I.searchModalStyles(E, A) : ir(E),
+				style: dn ? I.searchModalStyles(E, k) : ir(E),
 				children: er
 			}),
 			/* @__PURE__ */ l(se, { ...tn }),
@@ -2008,7 +2008,7 @@ function ur(e) {
 		entityName: n,
 		entityNamePlural: h,
 		callback: (e) => {
-			O(e);
+			ee(e);
 		}
 	}));
 	Y(() => {
@@ -2016,7 +2016,7 @@ function ur(e) {
 			S(e[_]), b(!1);
 		});
 	}, []);
-	let O = (e) => {
+	let ee = (e) => {
 		E(!1), S(e);
 	};
 	return /* @__PURE__ */ u("div", {
@@ -2147,13 +2147,13 @@ function ei(e) {
 function ti(e) {
 	let { entityName: t, entityNamePlural: n, entities: r, clickDelete: i, clickAdd: o, onReorder: s, displayFunction: d, displayProperty: f, style: p, highlight: m = !1 } = e, h = n || `${t}s`, [g, _] = a(null), [v, y] = a(r);
 	r !== v && (y(r), _(null));
-	let b = g || le(r, "order"), x = !!s && b.length > 1, S = te(ee(k), ee(O, { coordinateGetter: N })), C = () => document.body.classList.add("handy-dragging"), w = () => document.body.classList.remove("handy-dragging");
+	let b = g || le(r, "order"), x = !!s && b.length > 1, S = te(A(O), A(ee, { coordinateGetter: N })), C = () => document.body.classList.add("handy-dragging"), w = () => document.body.classList.remove("handy-dragging");
 	return /* @__PURE__ */ u(c, { children: [/* @__PURE__ */ u("div", {
 		style: p,
 		className: "jsx-575401391",
 		children: [/* @__PURE__ */ l(D, {
 			sensors: S,
-			collisionDetection: A,
+			collisionDetection: k,
 			modifiers: [re, ne],
 			onDragStart: C,
 			onDragEnd: ({ active: e, over: t }) => {
@@ -2432,7 +2432,7 @@ na, ra = class extends lt {
 		this.setState({ copyModalOpen: !0 });
 	}
 	render() {
-		let { hideDeleteButton: e, entityName: t, header: n, fields: r, copy: i } = this.props, { spinner: a, justSaved: o, changesToSave: s } = this.state, c = U.Children.map(this.props.children, (e) => U.cloneElement(e, {
+		let { hideDeleteButton: e, entityName: t, header: n, headerParents: r, linkComponent: i, fields: a, copy: o } = this.props, s = n || `${G(t)} Details`, { spinner: c, justSaved: d, changesToSave: f } = this.state, p = U.Children.map(this.props.children, (e) => U.cloneElement(e, {
 			entityName: t,
 			entityNamePlural: na,
 			initialEntity: this.state[`${t}Saved`]
@@ -2440,19 +2440,23 @@ na, ra = class extends lt {
 		return /* @__PURE__ */ u("div", {
 			className: "handy-component details-component",
 			children: [
-				/* @__PURE__ */ l("h1", { children: n || `${G(t)} Details` }),
+				/* @__PURE__ */ l("h1", { children: r ? /* @__PURE__ */ l(cn, {
+					parents: r,
+					text: s,
+					linkComponent: i
+				}) : s }),
 				/* @__PURE__ */ u("div", {
 					className: "white-box",
 					children: [
-						r.map((e, t) => /* @__PURE__ */ l("div", {
+						a.map((e, t) => /* @__PURE__ */ l("div", {
 							className: "row",
 							children: e.map((e, t) => /* @__PURE__ */ l("div", { children: this.renderField(e) }, t))
 						}, t)),
 						/* @__PURE__ */ u("div", { children: [
 							/* @__PURE__ */ l($, {
-								justSaved: o,
-								changesToSave: s,
-								disabled: a,
+								justSaved: d,
+								changesToSave: f,
+								disabled: c,
 								onClick: () => {
 									this.clickSave();
 								}
@@ -2464,21 +2468,21 @@ na, ra = class extends lt {
 									csrfToken: this.props.csrfToken
 								})
 							}),
-							i && /* @__PURE__ */ l(Q, {
+							o && /* @__PURE__ */ l(Q, {
 								float: !0,
 								margin: !0,
 								text: "Copy",
-								disabled: a,
+								disabled: c,
 								onClick: () => {
 									this.clickCopy();
 								}
 							})
 						] }),
-						/* @__PURE__ */ l(ln, { visible: a }),
-						/* @__PURE__ */ l(lr, { visible: a })
+						/* @__PURE__ */ l(ln, { visible: c }),
+						/* @__PURE__ */ l(oe, { visible: c })
 					]
 				}),
-				this.renderCopyModal.call(this, c)
+				this.renderCopyModal.call(this, p)
 			]
 		});
 	}

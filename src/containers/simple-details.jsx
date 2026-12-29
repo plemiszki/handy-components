@@ -11,7 +11,8 @@ import { deepCopy } from './utils/copy.js'
 import { parseUrl } from './utils/extract'
 import { setUpNiceSelect } from './utils/nice-select'
 import { convertObjectKeysToUnderscore } from './utils/convert.js'
-import Spinner from './spinner'
+import Progress from './progress'
+import NestedHeader from './nested-header'
 import GrayedOut from './grayed-out'
 import Button from './button'
 import SaveButton from './save-button'
@@ -134,7 +135,11 @@ export default class SimpleDetails extends Component {
   }
 
   render() {
-    const { hideDeleteButton, entityName, header, fields, copy } = this.props;
+    // headerParents: pages above this one, as links before the header with chevrons
+    // between them (see NestedHeader): [{ label, href }]. linkComponent renders their
+    // links, with `to` (e.g. react-router's Link).
+    const { hideDeleteButton, entityName, header, headerParents, linkComponent, fields, copy } = this.props;
+    const headerText = header || `${titleCase(entityName)} Details`;
     const { spinner, justSaved, changesToSave } = this.state;
 
     const children = React.Children.map(
@@ -150,7 +155,11 @@ export default class SimpleDetails extends Component {
 
     return (
       <div className="handy-component details-component">
-        <h1>{ header || `${titleCase(entityName)} Details` }</h1>
+        <h1>
+          { headerParents ? (
+            <NestedHeader parents={ headerParents } text={ headerText } linkComponent={ linkComponent } />
+          ) : headerText }
+        </h1>
         <div className="white-box">
           {
             fields.map((row, index) => {
@@ -192,7 +201,7 @@ export default class SimpleDetails extends Component {
             ) }
           </div>
           <GrayedOut visible={ spinner } />
-          <Spinner visible={ spinner } />
+          <Progress visible={ spinner } />
         </div>
         { this.renderCopyModal.call(this, children) }
       </div>
