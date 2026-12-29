@@ -50,6 +50,7 @@ export default function DebouncedSearchIndex(props) {
     // (see NestedHeader): [{ label, href }]
     headerParents,
     linkComponent, // renders headerParents' links, with `to` (e.g. react-router's Link)
+    beforeSearchBar, // an element for the header row, between the heading and the search bar
     includeNewButton,
     includeExportButton, // exports the entities matching the search and filter, through POST /api/<directory>/export
     includeSearchBar = true,
@@ -274,6 +275,9 @@ export default function DebouncedSearchIndex(props) {
             header || titleCase(entityNamePlural)
           )}
         </h1>
+        {beforeSearchBar && (
+          <div className="before-search-bar">{beforeSearchBar}</div>
+        )}
         {includeSearchBar && (
           <SearchBar
             onChange={(e) => {
@@ -418,6 +422,13 @@ export default function DebouncedSearchIndex(props) {
           align-items: center;
           height: 49px;
           margin: 0;
+        }
+        /* centered on the search bar, like the heading */
+        .before-search-bar {
+          display: flex;
+          align-items: center;
+          height: 49px; /* the search bar's height */
+          margin-right: 20px;
         }
         .icon-buttons {
           display: flex;

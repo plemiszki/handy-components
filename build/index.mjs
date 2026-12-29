@@ -1,5 +1,5 @@
-import H from "styled-jsx/style.js";
-import U, { Component as lt, useEffect as Y, useRef as i, useState as a } from "react";
+import W from "styled-jsx/style.js";
+import G, { Component as st, useEffect as lt, useRef as i, useState as a } from "react";
 import o from "react-modal";
 import s from "@mui/material/CircularProgress";
 import { Fragment as c, jsx as l, jsxs as u } from "react/jsx-runtime";
@@ -17,13 +17,13 @@ import C from "@mui/icons-material/FilterAltOff";
 import w from "@mui/icons-material/ChevronLeft";
 import T from "@mui/icons-material/ChevronRight";
 import E from "lodash/orderBy.js";
-import { DndContext as D, KeyboardSensor as ee, PointerSensor as O, closestCenter as k, useSensor as A, useSensors as te } from "@dnd-kit/core";
-import { SortableContext as j, arrayMove as M, sortableKeyboardCoordinates as N, useSortable as P, verticalListSortingStrategy as F } from "@dnd-kit/sortable";
-import { restrictToParentElement as ne, restrictToVerticalAxis as re } from "@dnd-kit/modifiers";
-import { CSS as ie } from "@dnd-kit/utilities";
-import ae from "nice-select2";
+import { DndContext as D, KeyboardSensor as O, PointerSensor as k, closestCenter as ee, useSensor as A, useSensors as j } from "@dnd-kit/core";
+import { SortableContext as te, arrayMove as M, sortableKeyboardCoordinates as N, useSortable as P, verticalListSortingStrategy as F } from "@dnd-kit/sortable";
+import { restrictToParentElement as I, restrictToVerticalAxis as ne } from "@dnd-kit/modifiers";
+import { CSS as re } from "@dnd-kit/utilities";
+import ie from "nice-select2";
 // src/containers/progress.jsx
-function oe(e) {
+function ae(e) {
 	let { spinnerSize: t = 60, styles: n = {}, visible: r } = e;
 	if (!r) return null;
 	let i = Object.assign({
@@ -41,20 +41,20 @@ function oe(e) {
 				display: "block"
 			}
 		})
-	}), /* @__PURE__ */ l(H, {
+	}), /* @__PURE__ */ l(W, {
 		id: "1783292938",
 		children: [".spinner.handy-progress.jsx-1783292938{position:absolute;line-height:0;background-image:none;}"]
 	})] });
 }
 // src/containers/job-modal.jsx
-function se({ job: e, isOpen: t, onClose: n }) {
+function oe({ job: e, isOpen: t, onClose: n }) {
 	if (!e) return null;
 	let r = e.status === "failed" || e.status === "success" && e.metadata.useErrorsModalOnSuccess, i = e.status === "success" && e.metadata.showSuccessMessageModal;
 	return r ? /* @__PURE__ */ u(o, {
 		isOpen: t,
 		onRequestClose: n,
 		contentLabel: "Modal",
-		style: I.jobErrorsModalStyles(),
+		style: L.jobErrorsModalStyles(),
 		children: [/* @__PURE__ */ u("div", {
 			className: "jsx-4165439150 errors-modal",
 			children: [/* @__PURE__ */ l("h1", {
@@ -67,7 +67,7 @@ function se({ job: e, isOpen: t, onClose: n }) {
 					children: e
 				}, t);
 			})]
-		}), /* @__PURE__ */ l(H, {
+		}), /* @__PURE__ */ l(W, {
 			id: "4165439150",
 			children: [
 				"h1.jsx-4165439150{color:#2c2f33;font-family:\"TeachableSans-SemiBold\";font-size:20px;line-height:27px;max-width:350px;margin:auto;margin-bottom:10px;}",
@@ -78,7 +78,7 @@ function se({ job: e, isOpen: t, onClose: n }) {
 	}) : i ? /* @__PURE__ */ u(o, {
 		isOpen: t,
 		contentLabel: "Modal",
-		style: I.jobSuccessModalStyles(),
+		style: L.jobSuccessModalStyles(),
 		children: [/* @__PURE__ */ u("div", {
 			className: "jsx-1768850469",
 			children: [/* @__PURE__ */ l("h1", {
@@ -89,7 +89,7 @@ function se({ job: e, isOpen: t, onClose: n }) {
 				className: "jsx-1768850469",
 				children: "OK"
 			})]
-		}), /* @__PURE__ */ l(H, {
+		}), /* @__PURE__ */ l(W, {
 			id: "1768850469",
 			children: [
 				"h1.jsx-1768850469{color:#2c2f33;font-family:\"TeachableSans-SemiBold\";font-size:20px;line-height:27px;max-width:none;margin:auto;margin-bottom:20px;}",
@@ -100,11 +100,11 @@ function se({ job: e, isOpen: t, onClose: n }) {
 	}) : /* @__PURE__ */ l(o, {
 		isOpen: t,
 		contentLabel: "Modal",
-		style: I.jobModalStyles(),
+		style: L.jobModalStyles(),
 		children: /* @__PURE__ */ u("div", {
 			className: "jobs-modal",
 			children: [
-				/* @__PURE__ */ l(oe, {
+				/* @__PURE__ */ l(ae, {
 					visible: !0,
 					styles: { top: "calc(35% - 30px)" }
 				}),
@@ -127,7 +127,7 @@ function se({ job: e, isOpen: t, onClose: n }) {
 	});
 }
 // src/containers/modules/common.jsx
-var I = {
+var L = {
 	changeState(e, t) {
 		this.setState({ [e]: t });
 	},
@@ -268,16 +268,16 @@ var I = {
 			top: 0,
 			left: 0
 		};
-		if (e) return U.createElement("div", {
+		if (e) return G.createElement("div", {
 			className: "grayed-out",
 			style: i
 		});
 	},
 	renderJobModal: function(e) {
-		return /* @__PURE__ */ l(se, {
+		return /* @__PURE__ */ l(oe, {
 			job: e,
 			isOpen: this.state.jobModalOpen,
-			onClose: I.closeModals.bind(this)
+			onClose: L.closeModals.bind(this)
 		});
 	},
 	renderSpinner: (e, t = {}) => {
@@ -290,7 +290,7 @@ var I = {
 		if (e) return /* @__PURE__ */ u(c, { children: [/* @__PURE__ */ l("div", {
 			style: i,
 			className: "jsx-2531000965 spinner"
-		}), /* @__PURE__ */ l(H, {
+		}), /* @__PURE__ */ l(W, {
 			id: "2531000965",
 			children: [".jsx-2531000965{position:absolute;background-position:center;opacity:0.75;}"]
 		})] });
@@ -298,7 +298,7 @@ var I = {
 	renderSwitchComponent(e = {}) {
 		let { height: t = 34, width: n = 60, circleSize: r = 26, color: i, inputClassName: a = null } = e, o = n - r - 8;
 		return /* @__PURE__ */ u(c, { children: [/* @__PURE__ */ u("label", {
-			className: H.dynamic([["1660798313", [
+			className: W.dynamic([["1660798313", [
 				n,
 				t,
 				i ? `#${i}` : "var(--button-color)",
@@ -315,7 +315,7 @@ var I = {
 				"data-entity": e.entity,
 				"data-field": e.property,
 				disabled: e.readOnly,
-				className: H.dynamic([["1660798313", [
+				className: W.dynamic([["1660798313", [
 					n,
 					t,
 					i ? `#${i}` : "var(--button-color)",
@@ -327,7 +327,7 @@ var I = {
 				]]]) + " " + (a || "")
 			}), /* @__PURE__ */ l("div", {
 				"data-test": e.testLabel,
-				className: H.dynamic([["1660798313", [
+				className: W.dynamic([["1660798313", [
 					n,
 					t,
 					i ? `#${i}` : "var(--button-color)",
@@ -338,7 +338,7 @@ var I = {
 					r
 				]]]) + " oval"
 			})]
-		}), /* @__PURE__ */ l(H, {
+		}), /* @__PURE__ */ l(W, {
 			id: "1660798313",
 			dynamic: [
 				n,
@@ -400,11 +400,11 @@ var I = {
 						n.status == "running" ? this.setState({
 							processedFinishedJob: !1,
 							job: n
-						}) : (clearInterval(this.state.updateJobInterval), I.finishJob.call(this, Object.assign(e, { job: n })));
+						}) : (clearInterval(this.state.updateJobInterval), L.finishJob.call(this, Object.assign(e, { job: n })));
 					});
 				}, 1500);
 				this.setState({ updateJobInterval: n });
-			} else t.status !== "success" && t.status !== "failed" || n || I.finishJob.call(this, Object.assign(e, { job: t }));
+			} else t.status !== "success" && t.status !== "failed" || n || L.finishJob.call(this, Object.assign(e, { job: t }));
 		}
 	},
 	finishJob: function(e) {
@@ -423,7 +423,7 @@ var I = {
 	}
 }, 
 // src/containers/modules/index.js
-L = {
+R = {
 	clickNew() {
 		this.setState({ newEntityModalOpen: !0 });
 	},
@@ -447,14 +447,14 @@ L = {
 	}
 }, 
 // src/containers/utils/sort.js
-R = (e, t) => {
+z = (e, t) => {
 	if (e === void 0) throw `alphabetize array of objects - array is missing (alphabetizing by ${t})`;
 	if (t === void 0) throw "alphabetize array of objects - property is missing";
 	return e.sort(function(e, n) {
 		if (e[t] === void 0 || n[t] === void 0) throw `alphabetize array of objects - ${t} property does not exist in array element`;
 		return e[t].toString().toUpperCase() < n[t].toString().toUpperCase() ? -1 : +(e[t].toString().toUpperCase() > n[t].toString().toUpperCase());
 	});
-}, ce = (e, t, n) => {
+}, B = (e, t, n) => {
 	if (!e || !t) throw "commonSort is missing proper arguments";
 	var r = t[e];
 	if (n && n.date) {
@@ -462,23 +462,23 @@ R = (e, t) => {
 		return e.includes(r) ? /* @__PURE__ */ new Date("Jan 01 1900") : t.includes(r) ? /* @__PURE__ */ new Date("Jan 01 3000") : new Date(r);
 	}
 	return typeof r == "string" || r instanceof String ? r.toLowerCase() : typeof r == "boolean" ? r.toString().toLowerCase() : r;
-}, le = (e, t) => {
+}, se = (e, t) => {
 	let n = Array.isArray(t) ? t[0] : t;
 	return e.sort(function(e, r) {
 		return parseInt(e[n]) < parseInt(r[n]) ? -1 : parseInt(e[n]) > parseInt(r[n]) ? 1 : Array.isArray(t) ? (n = t[1], parseInt(e[n]) < parseInt(r[n]) ? -1 : +(parseInt(e[n]) > parseInt(r[n]))) : 0;
 	});
 };
 // src/containers/search-bar.jsx
-function ue(e) {
+function ce(e) {
 	let { margin: t = !1, onChange: n, onClear: r, value: a, style: o } = e, s = i(null);
 	return /* @__PURE__ */ u(c, { children: [r ? /* @__PURE__ */ u("span", {
 		style: o,
-		className: H.dynamic([["3057536550", [t ? "30px" : "0", t ? "30px" : "0"]]]) + " search-bar",
+		className: W.dynamic([["3057536550", [t ? "30px" : "0", t ? "30px" : "0"]]]) + " search-bar",
 		children: [/* @__PURE__ */ l("input", {
 			ref: s,
 			onChange: n,
 			value: a,
-			className: H.dynamic([["3057536550", [t ? "30px" : "0", t ? "30px" : "0"]]]) + " search-box clearable"
+			className: W.dynamic([["3057536550", [t ? "30px" : "0", t ? "30px" : "0"]]]) + " search-box clearable"
 		}), a && /* @__PURE__ */ l("button", {
 			type: "button",
 			onClick: () => {
@@ -486,7 +486,7 @@ function ue(e) {
 			},
 			"aria-label": "Clear search",
 			title: "Clear search",
-			className: H.dynamic([["3057536550", [t ? "30px" : "0", t ? "30px" : "0"]]]) + " clear",
+			className: W.dynamic([["3057536550", [t ? "30px" : "0", t ? "30px" : "0"]]]) + " clear",
 			children: /* @__PURE__ */ l(d, { sx: {
 				fontSize: 18,
 				display: "block"
@@ -496,8 +496,8 @@ function ue(e) {
 		onChange: n,
 		value: a,
 		style: o,
-		className: H.dynamic([["3057536550", [t ? "30px" : "0", t ? "30px" : "0"]]]) + " search-box"
-	}), /* @__PURE__ */ l(H, {
+		className: W.dynamic([["3057536550", [t ? "30px" : "0", t ? "30px" : "0"]]]) + " search-box"
+	}), /* @__PURE__ */ l(W, {
 		id: "3057536550",
 		dynamic: [t ? "30px" : "0", t ? "30px" : "0"],
 		children: [
@@ -510,7 +510,7 @@ function ue(e) {
 	})] });
 }
 // src/containers/modal-select.jsx
-var z = {
+var V = {
 	overlay: { background: "rgba(0, 0, 0, 0.50)" },
 	content: {
 		background: "#FFFFFF",
@@ -523,16 +523,16 @@ var z = {
 		color: "#5F5F5F"
 	}
 };
-function de(e) {
+function H(e) {
 	let { func: t, noneOption: n, options: r, property: i, isOpen: s, onClose: d, zIndex: f } = e;
 	if (f) {
-		let { overlay: e, ...t } = z;
-		e = Object.assign(e, { zIndex: f }), z = {
+		let { overlay: e, ...t } = V;
+		e = Object.assign(e, { zIndex: f }), V = {
 			overlay: e,
 			...t
 		};
 	}
-	let [p, m] = a(""), h = L.filterSearchText({
+	let [p, m] = a(""), h = R.filterSearchText({
 		entities: r,
 		text: p,
 		property: i
@@ -540,10 +540,10 @@ function de(e) {
 	return /* @__PURE__ */ u(c, { children: [/* @__PURE__ */ l(o, {
 		isOpen: s,
 		onRequestClose: d.bind(this),
-		style: z,
+		style: V,
 		children: /* @__PURE__ */ u("div", {
 			className: "jsx-490815006 modal-select handy-component",
-			children: [/* @__PURE__ */ l(ue, {
+			children: [/* @__PURE__ */ l(ce, {
 				onChange: (e) => {
 					m(e.target.value);
 				},
@@ -563,7 +563,7 @@ function de(e) {
 					"data-type": null,
 					className: "jsx-490815006",
 					children: "(None)"
-				}), R(h, i).map((e, n) => /* @__PURE__ */ l("li", {
+				}), z(h, i).map((e, n) => /* @__PURE__ */ l("li", {
 					onClick: () => {
 						m(""), t(e);
 					},
@@ -574,7 +574,7 @@ function de(e) {
 				}, n))]
 			})]
 		})
-	}), /* @__PURE__ */ l(H, {
+	}), /* @__PURE__ */ l(W, {
 		id: "490815006",
 		children: [
 			"li.jsx-490815006{line-height:17px;cursor:pointer;padding:10px;border:solid 1px #5F5F5F;border-radius:6px;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;margin-bottom:10px;}",
@@ -584,7 +584,7 @@ function de(e) {
 	})] });
 }
 // src/containers/utils/convert.js
-var B = [
+var le = [
 	"January",
 	"February",
 	"March",
@@ -597,7 +597,7 @@ var B = [
 	"October",
 	"November",
 	"December"
-], V = (e) => {
+], U = (e) => {
 	if (Array.isArray(e) || [
 		"string",
 		"number",
@@ -606,57 +606,57 @@ var B = [
 	let t = {};
 	return Object.keys(e).forEach((n) => {
 		let r = e[n];
-		r && typeof r == "object" && Array.isArray(r) === !1 && (r = V(r)), t[m(n)] = r;
+		r && typeof r == "object" && Array.isArray(r) === !1 && (r = U(r)), t[m(n)] = r;
 	}), t;
-}, e = (e, t) => e.length > t ? e.slice(0, t) + "..." : e, et = (e) => {
+}, e = (e, t) => e.length > t ? e.slice(0, t) + "..." : e, ue = (e) => {
 	var t = e % 10, n = e % 100;
 	return t == 1 && n != 11 ? e + "st" : t == 2 && n != 12 ? e + "nd" : t == 3 && n != 13 ? e + "rd" : e + "th";
-}, t = (e, t) => t === 1 ? e : e + "s", W = (e) => e.replace("$", "").replace(",", ""), tt = (e) => e.getMonth() + 1 + "/" + e.getDate() + "/" + e.getFullYear().toString().slice(-2), nt = (e) => `${B[e.getMonth()]} ${et(e.getDate())}, ${e.getFullYear()}`, rt = (e) => {
+}, t = (e, t) => t === 1 ? e : e + "s", K = (e) => e.replace("$", "").replace(",", ""), de = (e) => e.getMonth() + 1 + "/" + e.getDate() + "/" + e.getFullYear().toString().slice(-2), et = (e) => `${le[e.getMonth()]} ${ue(e.getDate())}, ${e.getFullYear()}`, tt = (e) => {
 	let { entity: t, jsonFields: n } = e;
 	return n.forEach((e) => {
 		t[e] = JSON.stringify(t[e], null, 2);
 	}), t;
-}, G = (e) => h(p(e)), it = (e) => p(e).replaceAll(" ", "-"), 
+}, q = (e) => h(p(e)), nt = (e) => p(e).replaceAll(" ", "-"), 
 // src/containers/utils/copy.js
-K = (e) => {
+J = (e) => {
 	if (typeof e == "object") {
 		if (Array.isArray(e)) {
-			for (var t = e.length, n = Array(t), r = 0; r < t; r++) n[r] = K(e[r]);
+			for (var t = e.length, n = Array(t), r = 0; r < t; r++) n[r] = J(e[r]);
 			return n;
 		}
 		var n = {};
-		for (var i in n.prototype = e.prototype, e) n[i] = K(e[i]);
+		for (var i in n.prototype = e.prototype, e) n[i] = J(e[i]);
 		return n;
 	}
 	return e;
 }, 
 // src/containers/utils/extract.js
-q = () => {
+Y = () => {
 	let e = window.location.pathname.split("/");
 	return [e[e.length - 1], e[e.length - 2]];
-}, at = (e) => {
+}, rt = (e) => {
 	for (let t = 0; t < e.array.length; t++) if (e.array[t][e.property] === e.value) return e.array[t];
-}, J = (e, t, n) => {
+}, it = (e, t, n) => {
 	Array.isArray(t) ? t.forEach((t, r) => {
-		/\[\]$/.test(e) ? n(e, t) : J(`${e}[${typeof t == "object" && t ? r : ""}]`, t, n);
-	}) : ((e) => Object.prototype.toString.call(e) === "[object Object]")(t) ? Object.keys(t).forEach((r) => J(`${e}[${r}]`, t[r], n)) : n(e, t);
-}, ot = (e) => {
+		/\[\]$/.test(e) ? n(e, t) : it(`${e}[${typeof t == "object" && t ? r : ""}]`, t, n);
+	}) : ((e) => Object.prototype.toString.call(e) === "[object Object]")(t) ? Object.keys(t).forEach((r) => it(`${e}[${r}]`, t[r], n)) : n(e, t);
+}, X = (e) => {
 	let t = [], n = (e, n) => {
 		let r = typeof n == "function" ? n() : n;
 		t.push(`${encodeURIComponent(e)}=${encodeURIComponent(r ?? "")}`);
 	};
-	return Object.keys(e).forEach((t) => J(t, e[t], n)), t.join("&").replace(/%20/g, "+");
+	return Object.keys(e).forEach((t) => it(t, e[t], n)), t.join("&").replace(/%20/g, "+");
 }, 
 // src/containers/utils/requests.js
-st = ({ args: e, requiredArgs: t, prefix: n }) => {
+at = ({ args: e, requiredArgs: t, prefix: n }) => {
 	t.forEach((t) => {
 		if (!Object.keys(e).includes(t)) throw n ? `${n} - ${t} missing` : `${t} missing`;
 	});
-}, ct = (e, t = {}) => {
+}, ot = (e, t = {}) => {
 	let { method: n = "GET", data: r } = t, i = { method: n };
-	if (n === "GET" && r && (e = `${e}?${new URLSearchParams(V(r))}`), n !== "GET") {
+	if (n === "GET" && r && (e = `${e}?${new URLSearchParams(U(r))}`), n !== "GET") {
 		let e = {
-			"x-csrf-token": X(),
+			"x-csrf-token": Z(),
 			"Content-Type": "application/json"
 		};
 		i = {
@@ -664,7 +664,7 @@ st = ({ args: e, requiredArgs: t, prefix: n }) => {
 			headers: e
 		}, r && (i = {
 			...i,
-			body: JSON.stringify(V(r))
+			body: JSON.stringify(U(r))
 		});
 	}
 	return fetch(e, i).then(async (e) => {
@@ -672,14 +672,14 @@ st = ({ args: e, requiredArgs: t, prefix: n }) => {
 		return e.ok ? Promise.resolve(t) : Promise.reject(t);
 	});
 }, n = (e = {}) => {
-	let { directory: t = q()[1], id: n = q()[0] } = e;
+	let { directory: t = Y()[1], id: n = Y()[0] } = e;
 	return fetch(`/api/${t}/${n}`).then((e) => e.json());
-}, ut = (e = {}) => {
-	let { directory: t = q()[0], data: n } = e, r = `/api/${t}`;
-	return n && (r = `${r}?${ot(V(n))}`), fetch(r).then((e) => e.json());
+}, ct = (e = {}) => {
+	let { directory: t = Y()[0], data: n } = e, r = `/api/${t}`;
+	return n && (r = `${r}?${X(U(n))}`), fetch(r).then((e) => e.json());
 }, r = (e = {}) => {
-	let { directory: t = q()[0], entityName: n, entity: r, additionalData: i } = e;
-	st({
+	let { directory: t = Y()[0], entityName: n, entity: r, additionalData: i } = e;
+	at({
 		args: e,
 		requiredArgs: [
 			"entityName",
@@ -688,9 +688,9 @@ st = ({ args: e, requiredArgs: t, prefix: n }) => {
 		],
 		prefix: "create entity"
 	});
-	let a = X(), o = { [m(n)]: V(r) };
+	let a = Z(), o = { [m(n)]: U(r) };
 	return i && Object.keys(i).forEach((e) => {
-		Object.assign(o, { [m(e)]: V(i[e]) });
+		Object.assign(o, { [m(e)]: U(i[e]) });
 	}), fetch(`/api/${t}`, {
 		method: "POST",
 		headers: {
@@ -702,19 +702,19 @@ st = ({ args: e, requiredArgs: t, prefix: n }) => {
 		let t = await e.json();
 		return e.ok ? Promise.resolve(t) : Promise.reject(t);
 	});
-}, dt = (e = {}) => {
-	let { id: t = q()[0], directory: n = q()[1], entityName: r, additionalData: i, jsonFieldsToConvert: a = [] } = e, { entity: o } = e;
+}, ut = (e = {}) => {
+	let { id: t = Y()[0], directory: n = Y()[1], entityName: r, additionalData: i, jsonFieldsToConvert: a = [] } = e, { entity: o } = e;
 	if (!n) throw "update entity - missing directory";
 	a && (a.forEach((e) => {
 		let t = o[e];
-		t = V(t), o[e] = t;
-	}), o = rt({
+		t = U(t), o[e] = t;
+	}), o = tt({
 		entity: o,
 		jsonFields: a
 	}));
-	let s = X(), c = { [m(r)]: V(o) };
+	let s = Z(), c = { [m(r)]: U(o) };
 	return i && Object.keys(i).forEach((e) => {
-		Object.assign(c, { [m(e)]: V(i[e]) });
+		Object.assign(c, { [m(e)]: U(i[e]) });
 	}), fetch(`/api/${n}/${t}`, {
 		method: "PUT",
 		headers: {
@@ -726,8 +726,8 @@ st = ({ args: e, requiredArgs: t, prefix: n }) => {
 		let t = await e.json();
 		return e.ok ? Promise.resolve(t) : Promise.reject(t);
 	});
-}, en = (e = {}) => {
-	let { id: t = q()[0], directory: n = q()[1] } = e, r = X();
+}, dt = (e = {}) => {
+	let { id: t = Y()[0], directory: n = Y()[1] } = e, r = Z();
 	return fetch(`/api/${n}/${t}`, {
 		method: "DELETE",
 		headers: {
@@ -738,12 +738,12 @@ st = ({ args: e, requiredArgs: t, prefix: n }) => {
 		let t = await e.json();
 		return e.ok ? Promise.resolve(t) : Promise.reject(t);
 	});
-}, X = () => {
+}, Z = () => {
 	let e = document.querySelector("meta[name=\"csrf-token\"]");
 	return e ? e.getAttribute("content") : null;
 }, 
 // src/containers/modules/details.jsx
-Z = {
+Q = {
 	getErrors(e) {
 		let { errorsKey: t } = e, { errors: n } = this.state, { defaultErrorsKey: r } = this.changeFieldArgs();
 		if (t && Array.isArray(t)) {
@@ -756,14 +756,14 @@ Z = {
 	},
 	changeDropdownField(e) {
 		let { entity: t, field: n } = e.target.dataset;
-		Z.changeField.call(this, {
+		Q.changeField.call(this, {
 			entity: t,
 			property: n
 		}, e);
 	},
 	changeField(e, t) {
-		let { entities: n, entitiesIndex: r, entity: i, errorsProperty: a, property: o, nestedKeys: s = [] } = e, c = this.changeFieldArgs(), l = Z.getErrors.call(this, e), u = t.target, d, f;
-		Z.removeFieldError(l, a || o), d = u.tagName === "SELECT" ? ((e) => e === "t" || e !== "f" && e)(u.value) : u.type === "checkbox" ? u.checked : u.value, i ? f = this.state[i] : n && (f = this.state[n][r]), _(f, [o].concat(s), d), c.beforeSave && c.beforeSave.call(this, f, o, d);
+		let { entities: n, entitiesIndex: r, entity: i, errorsProperty: a, property: o, nestedKeys: s = [] } = e, c = this.changeFieldArgs(), l = Q.getErrors.call(this, e), u = t.target, d, f;
+		Q.removeFieldError(l, a || o), d = u.tagName === "SELECT" ? ((e) => e === "t" || e !== "f" && e)(u.value) : u.type === "checkbox" ? u.checked : u.value, i ? f = this.state[i] : n && (f = this.state[n][r]), _(f, [o].concat(s), d), c.beforeSave && c.beforeSave.call(this, f, o, d);
 		let p = { justSaved: !1 };
 		if (i) p[i] = f;
 		else if (n) {
@@ -783,10 +783,10 @@ Z = {
 			deleteModalOpen: !1,
 			spinner: !0,
 			spinner: !0
-		}), en().then((e) => {
+		}), dt().then((e) => {
 			if (t) t.call({}, e);
 			else {
-				let e = q()[1];
+				let e = Y()[1];
 				window.location.pathname = e;
 			}
 		});
@@ -800,7 +800,7 @@ Z = {
 		return !1;
 	},
 	getColumnHeader(e) {
-		return e.columnHeader || G(e.property);
+		return e.columnHeader || q(e.property);
 	},
 	getValue(e) {
 		let { value: t, entity: n, entities: r, entitiesIndex: i, property: a, nestedKeys: o = [] } = e;
@@ -820,22 +820,22 @@ Z = {
 		});
 	},
 	renderDropDown(e) {
-		let t = Z.getColumnHeader(e), { errors: n } = this.state, { entity: r, property: i, errorsProperty: a, hideFieldError: o } = e, s = Z.fieldHasError(n, a || i), d = Z.errorText(n, a || i), f;
+		let t = Q.getColumnHeader(e), { errors: n } = this.state, { entity: r, property: i, errorsProperty: a, hideFieldError: o } = e, s = Q.fieldHasError(n, a || i), d = Q.errorText(n, a || i), f;
 		if (f = e.boolean && e.readOnly ? this.state[r][i] ? "Yes" : "No" : e.boolean ? (this.state[r][i] ? "t" : "f") || "" : this.state[r][i] || "", !e.boolean) {
 			if (!e.options && !e.optionsArrayName) throw `render dropdown - missing 'options' or 'optionsArrayName' argument (rendering ${e.property} field)`;
 			if (!e.options && this.state[e.optionsArrayName] === void 0) throw `render dropdown - this.state.${optionsArrayName} does not exist (rendering ${e.property} field)`;
 		}
 		let p = e.options || this.state[e.optionsArrayName];
-		return e.readOnly ? (!e.boolean && f !== "" && (f = e.optional && e.noneValue === f ? "(None)" : p.find((t) => (e.optionValueProperty ? t[e.optionValueProperty] : t.value || t.id) == f)[e.optionDisplayProperty]), Z.renderField.call(this, Object.assign(e, { value: f }))) : /* @__PURE__ */ u(c, { children: [/* @__PURE__ */ u("div", {
+		return e.readOnly ? (!e.boolean && f !== "" && (f = e.optional && e.noneValue === f ? "(None)" : p.find((t) => (e.optionValueProperty ? t[e.optionValueProperty] : t.value || t.id) == f)[e.optionDisplayProperty]), Q.renderField.call(this, Object.assign(e, { value: f }))) : /* @__PURE__ */ u(c, { children: [/* @__PURE__ */ u("div", {
 			className: `jsx-675601289 col-xs-${e.columnWidth} ${s ? "has-error" : ""} ${e.maxOptions ? `select-scroll-${e.maxOptions}` : "select-scroll-6"}`,
 			children: [
 				/* @__PURE__ */ l("h2", {
 					className: "jsx-675601289",
 					children: t
 				}),
-				Z.renderSubheader(e),
+				Q.renderSubheader(e),
 				/* @__PURE__ */ u("select", {
-					onChange: Z.changeDropdownField.bind(this, e),
+					onChange: Q.changeDropdownField.bind(this, e),
 					value: f,
 					"data-entity": e.entity,
 					"data-field": e.property,
@@ -852,24 +852,24 @@ Z = {
 						}, 0), /* @__PURE__ */ l("option", {
 							value: "f",
 							children: "No"
-						}, 1)] : R(t, e.optionSortProperty || e.optionDisplayProperty || "text").map((t, n) => /* @__PURE__ */ l("option", {
+						}, 1)] : z(t, e.optionSortProperty || e.optionDisplayProperty || "text").map((t, n) => /* @__PURE__ */ l("option", {
 							value: t[e.optionValueProperty] || t.value || t.id,
 							children: t[e.optionDisplayProperty || "text"]
 						}, n));
 					}(e, p)]
 				}),
-				o ? null : Z.renderDropdownFieldError(d)
+				o ? null : Q.renderDropdownFieldError(d)
 			]
-		}), /* @__PURE__ */ l(H, {
+		}), /* @__PURE__ */ l(W, {
 			id: "675601289",
 			children: [".has-error.jsx-675601289 .nice-select.jsx-675601289{border-color:red;-webkit-transition:none;transition:none;}"]
 		})] });
 	},
 	renderDropdownFieldError(e) {
-		return e ? U.createElement("div", { className: "yes-dropdown-field-error" }, e) : U.createElement("div", { className: "no-dropdown-field-error" });
+		return e ? G.createElement("div", { className: "yes-dropdown-field-error" }, e) : G.createElement("div", { className: "no-dropdown-field-error" });
 	},
 	renderCheckbox(e) {
-		let t = Z.getColumnHeader(e), { errors: n } = this.state, { property: r, errorsProperty: i } = e, a = Z.errorText(n, i || r);
+		let t = Q.getColumnHeader(e), { errors: n } = this.state, { property: r, errorsProperty: i } = e, a = Q.errorText(n, i || r);
 		return e.hidden ? /* @__PURE__ */ l("div", { className: `col-xs-${e.columnWidth}` }) : /* @__PURE__ */ u("div", {
 			className: `col-xs-${e.columnWidth}`,
 			children: [
@@ -877,7 +877,7 @@ Z = {
 					id: `${e.entity}-${e.property}`,
 					className: "checkbox",
 					type: "checkbox",
-					onChange: Z.changeField.bind(this, e),
+					onChange: Q.changeField.bind(this, e),
 					checked: this.state[e.entity][e.property] || !1,
 					"data-entity": e.entity,
 					"data-field": e.property
@@ -887,20 +887,20 @@ Z = {
 					htmlFor: `${e.entity}-${e.property}`,
 					children: t
 				}),
-				Z.renderFieldError(a, e)
+				Q.renderFieldError(a, e)
 			]
 		});
 	},
 	renderSwitch(e) {
-		let { entity: t, property: n, readOnly: r, columnWidth: i, center: a, style: o, hidden: s, visible: c, color: d } = e, f = Z.getColumnHeader(e), p = Z.getValue.call(this, e) || !1;
+		let { entity: t, property: n, readOnly: r, columnWidth: i, center: a, style: o, hidden: s, visible: c, color: d } = e, f = Q.getColumnHeader(e), p = Q.getValue.call(this, e) || !1;
 		return s || e.hasOwnProperty("visible") && !c ? /* @__PURE__ */ l("div", { className: `col-xs-${i}` }) : /* @__PURE__ */ u("div", {
 			className: `col-xs-${i} ${a ? "text-center" : ""}`,
 			style: o,
 			children: [
 				/* @__PURE__ */ l("h2", { children: f }),
-				Z.renderSubheader(e),
-				I.renderSwitchComponent({
-					onChange: Z.changeField.bind(this, e),
+				Q.renderSubheader(e),
+				L.renderSwitchComponent({
+					onChange: Q.changeField.bind(this, e),
 					checked: p,
 					entity: t,
 					property: n,
@@ -913,14 +913,14 @@ Z = {
 	renderField(e) {
 		let { columnOffset: t, columnWidth: n, containerClassSuffix: r, entitiesIndex: i, entity: a, errorsProperty: o, hidden: s, inputStyles: d, noneOption: f, optionDisplayProperty: p, optionsArrayName: m, placeholder: h, property: g, readOnly: _, rows: v, styles: y, type: b, visible: x } = e, S = t ? `col-xs-${n} col-xs-offset-${t}` : `col-xs-${n}`;
 		if (r && (S += ` ${r}`), s || e.hasOwnProperty("visible") && !x) return /* @__PURE__ */ l("div", { className: S });
-		let C = Z.getErrors.call(this, e), w = Z.fieldHasError(C, o || g), T = Z.errorText(C, o || g), E;
+		let C = Q.getErrors.call(this, e), w = Q.fieldHasError(C, o || g), T = Q.errorText(C, o || g), E;
 		switch (b) {
 			case "modal":
 				if (p == null) throw `missing optionDisplayProperty (rendering ${g} field)`;
 				let t = g.slice(0, -2), r = m || `${t}s`;
 				if (this.state[r] === void 0) throw `this.state.${r} does not exist (rendering ${g} field)`;
 				let o = this.state[a][`${t}Id`];
-				return E = "", this.state[r] && o && (E = at({
+				return E = "", this.state[r] && o && (E = rt({
 					array: this.state[r],
 					property: "id",
 					value: +o
@@ -929,86 +929,86 @@ Z = {
 						className: `col-xs-${n - 1}`,
 						style: y,
 						children: [
-							Z.renderHeader(e),
+							Q.renderHeader(e),
 							/* @__PURE__ */ l("input", {
-								className: Z.inputClassName(w),
-								onChange: Z.changeField.bind(this, e),
+								className: Q.inputClassName(w),
+								onChange: Q.changeField.bind(this, e),
 								value: E,
 								placeholder: h,
 								"data-field": g,
 								readOnly: !0,
 								style: d
 							}),
-							Z.renderTagsBelowField(e, T)
+							Q.renderTagsBelowField(e, T)
 						]
 					}),
 					_ ? /* @__PURE__ */ l("div", { className: "col-xs-1" }) : /* @__PURE__ */ l("div", {
 						className: "col-xs-1 select-from-modal",
-						onClick: I.changeState.bind(this, `${t}sModalOpen`, !0)
+						onClick: L.changeState.bind(this, `${t}sModalOpen`, !0)
 					}),
-					/* @__PURE__ */ l(de, {
+					/* @__PURE__ */ l(H, {
 						isOpen: this.state[`${t}sModalOpen`],
-						onClose: I.closeModals.bind(this),
-						options: R(this.state[r], p),
+						onClose: L.closeModals.bind(this),
+						options: z(this.state[r], p),
 						property: p,
 						func: (n) => {
-							Z.selectModalOption.call(this, n, t, e);
+							Q.selectModalOption.call(this, n, t, e);
 						},
 						noneOption: f
 					}, 3)
 				] });
-			case "textbox": return E = Z.getValue.call(this, e), /* @__PURE__ */ u(c, { children: [/* @__PURE__ */ u("div", {
+			case "textbox": return E = Q.getValue.call(this, e), /* @__PURE__ */ u(c, { children: [/* @__PURE__ */ u("div", {
 				style: y,
 				className: `jsx-729133289 textbox-field ${S}`,
 				children: [
-					Z.renderHeader(e),
+					Q.renderHeader(e),
 					/* @__PURE__ */ l("textarea", {
 						rows: v,
-						onChange: Z.changeField.bind(this, e),
+						onChange: Q.changeField.bind(this, e),
 						value: E,
 						"data-entity": a,
 						"data-field": g,
 						style: d,
 						readOnly: _,
-						className: "jsx-729133289 " + (Z.inputClassName(w) || "")
+						className: "jsx-729133289 " + (Q.inputClassName(w) || "")
 					}),
-					Z.renderTagsBelowField(e, T),
-					Z.renderCharacterCount.call(this, e)
+					Q.renderTagsBelowField(e, T),
+					Q.renderCharacterCount.call(this, e)
 				]
-			}), /* @__PURE__ */ l(H, {
+			}), /* @__PURE__ */ l(W, {
 				id: "729133289",
 				children: ["textarea.jsx-729133289{vertical-align:top;}", ".textbox-field.jsx-729133289{position:relative;}"]
 			})] });
-			case "json": return E = Z.getValue.call(this, e), /* @__PURE__ */ u("div", {
+			case "json": return E = Q.getValue.call(this, e), /* @__PURE__ */ u("div", {
 				className: S,
 				style: y,
 				children: [
-					Z.renderHeader(e),
+					Q.renderHeader(e),
 					/* @__PURE__ */ u(c, { children: [/* @__PURE__ */ l("textarea", {
 						rows: v,
-						onChange: Z.changeField.bind(this, e),
+						onChange: Q.changeField.bind(this, e),
 						value: E,
 						"data-entity": a,
 						"data-field": g,
 						"data-json": !0,
 						style: d,
-						className: "jsx-2417153641 " + (Z.inputClassName(w) || "")
-					}), /* @__PURE__ */ l(H, {
+						className: "jsx-2417153641 " + (Q.inputClassName(w) || "")
+					}), /* @__PURE__ */ l(W, {
 						id: "2417153641",
 						children: ["textarea.jsx-2417153641{font-family:monospace;font-size:14px;}"]
 					})] }),
-					Z.renderTagsBelowField(e, T)
+					Q.renderTagsBelowField(e, T)
 				]
 			});
-			default: return E = Z.getValue.call(this, e), /* @__PURE__ */ u("div", {
+			default: return E = Q.getValue.call(this, e), /* @__PURE__ */ u("div", {
 				className: S,
 				style: y,
 				children: [
-					Z.renderHeader(e),
-					Z.renderLeftLabel(e),
+					Q.renderHeader(e),
+					Q.renderLeftLabel(e),
 					/* @__PURE__ */ l("input", {
-						className: Z.inputClassName(w),
-						onChange: Z.changeField.bind(this, e),
+						className: Q.inputClassName(w),
+						onChange: Q.changeField.bind(this, e),
 						value: E,
 						"data-entity": a,
 						"data-field": g,
@@ -1017,7 +1017,7 @@ Z = {
 						"data-test-index": i,
 						style: d
 					}),
-					Z.renderTagsBelowField(e, T)
+					Q.renderTagsBelowField(e, T)
 				]
 			});
 		}
@@ -1025,21 +1025,21 @@ Z = {
 	renderTagsBelowField(e, t) {
 		let { uploadLinkFunction: n, showErrorText: r, showFieldError: i } = e;
 		return /* @__PURE__ */ u(c, { children: [
-			Z.renderUploadLink(n),
-			Z.renderLink(e),
-			Z.renderWarning(e),
-			r === !1 ? null : i === !1 ? Z.renderFieldError("", e) : Z.renderFieldError(t, e)
+			Q.renderUploadLink(n),
+			Q.renderLink(e),
+			Q.renderWarning(e),
+			r === !1 ? null : i === !1 ? Q.renderFieldError("", e) : Q.renderFieldError(t, e)
 		] });
 	},
 	renderFieldError(e, t) {
 		let { hideFieldError: n } = t;
-		return n ? null : e ? U.createElement("div", { className: "yes-field-error" }, e) : U.createElement("div", { className: "no-field-error" });
+		return n ? null : e ? G.createElement("div", { className: "yes-field-error" }, e) : G.createElement("div", { className: "no-field-error" });
 	},
 	renderHeader(e) {
 		let { columnHeader: t, hideHeader: n, property: r, redHeader: i, subheader: a } = e;
 		return n ? null : /* @__PURE__ */ u(c, { children: [/* @__PURE__ */ l("h2", {
 			style: i ? { color: "red" } : null,
-			children: t || G(r)
+			children: t || q(r)
 		}), a ? /* @__PURE__ */ l("p", {
 			className: "subheader",
 			children: a
@@ -1050,7 +1050,7 @@ Z = {
 		return t ? /* @__PURE__ */ u(c, { children: [/* @__PURE__ */ l("label", {
 			className: "jsx-2534008010",
 			children: t
-		}), /* @__PURE__ */ l(H, {
+		}), /* @__PURE__ */ l(W, {
 			id: "2534008010",
 			children: ["label.jsx-2534008010{position:absolute;right:100%;width:300px;text-align:right;margin-top:10px;font-family:\"TeachableSans-Medium\";font-size:12px;color:#2c2f33;}"]
 		})] }) : null;
@@ -1071,7 +1071,7 @@ Z = {
 					t,
 					" characters)"
 				]
-			}), /* @__PURE__ */ l(H, {
+			}), /* @__PURE__ */ l(W, {
 				id: "2071804963",
 				children: [".jsx-2071804963{position:absolute;font-size:11px;text-align:right;bottom:10px;right:15px;}"]
 			})] });
@@ -1082,7 +1082,7 @@ Z = {
 			onClick: e,
 			className: "jsx-472014987 upload",
 			children: "Upload Image"
-		}), /* @__PURE__ */ l(H, {
+		}), /* @__PURE__ */ l(W, {
 			id: "472014987",
 			children: ["a.upload.jsx-472014987{margin-top:10px;display:inline-block;font-size:10px;cursor:pointer;color:#95949b;}"]
 		})] });
@@ -1101,7 +1101,7 @@ Z = {
 		if (t) return /* @__PURE__ */ u(c, { children: [/* @__PURE__ */ l("p", {
 			className: "jsx-3283234700",
 			children: n
-		}), /* @__PURE__ */ l(H, {
+		}), /* @__PURE__ */ l(W, {
 			id: "3283234700",
 			children: ["p.jsx-3283234700{margin-top:10px;background-color:lightyellow;padding:10px;border-radius:5px;font-family:\"TeachableSans-Bold\";}"]
 		})] });
@@ -1119,15 +1119,15 @@ Z = {
 		return e ? "error" : "";
 	},
 	inputClassNameFromErrors(e, t) {
-		let n = Z.fieldHasError(e, t);
-		return Z.inputClassName(n);
+		let n = Q.fieldHasError(e, t);
+		return Q.inputClassName(n);
 	},
 	saveButtonText() {
 		return this.state.changesToSave ? "Save" : this.state.justSaved ? "Saved" : "No Changes";
 	},
 	selectModalOption(e, t, n) {
-		let { property: r, errorsProperty: i, entity: a } = n, o = Z.getErrors.call(this, n);
-		Z.removeFieldError(o, i || r);
+		let { property: r, errorsProperty: i, entity: a } = n, o = Q.getErrors.call(this, n);
+		Q.removeFieldError(o, i || r);
 		let s = this.changeFieldArgs(), c = this.state[a];
 		c[r] = e.id;
 		let l = {
@@ -1143,7 +1143,7 @@ Z = {
 		}), t;
 	},
 	updateEntity() {
-		let e = this.props.entityName, [t, n] = q();
+		let e = this.props.entityName, [t, n] = Y();
 		this.props.updateEntity({
 			id: t,
 			directory: n,
@@ -1154,7 +1154,7 @@ Z = {
 			this.setState({
 				spinner: !1,
 				[e]: t,
-				[`${e}Saved`]: K(t),
+				[`${e}Saved`]: J(t),
 				changesToSave: !1
 			});
 		}, () => {
@@ -1168,22 +1168,22 @@ Z = {
 		return typeof Errors > "u" ? this.changeFieldArgs().allErrors : Errors;
 	},
 	removeFinanceSymbolsFromEntity(e) {
-		let { entity: t, fields: n } = e, r = K(t);
+		let { entity: t, fields: n } = e, r = J(t);
 		return n.forEach((e) => {
-			r[e] && (r[e] = W(t[e]));
+			r[e] && (r[e] = K(t[e]));
 		}), r;
 	}
 };
 // src/containers/button.jsx
-function Q(e) {
-	let { className: t, color: n, disabled: r = !1, disabledTooltip: i, float: a = !1, hoverColor: o, marginBottom: s = !1, marginLeft: d = !1, marginRight: f = !1, onClick: p, square: m = !1, style: h, submit: g = !1, text: _ } = e, y = [t, I.renderDisabledButtonClass(r)].filter((e) => e).join(" ");
+function $(e) {
+	let { className: t, color: n, disabled: r = !1, disabledTooltip: i, float: a = !1, hoverColor: o, marginBottom: s = !1, marginLeft: d = !1, marginRight: f = !1, onClick: p, square: m = !1, style: h, submit: g = !1, text: _ } = e, y = [t, L.renderDisabledButtonClass(r)].filter((e) => e).join(" ");
 	return /* @__PURE__ */ u(c, { children: [
 		r && i ? /* @__PURE__ */ l(v, { id: "tooltip" }) : null,
 		/* @__PURE__ */ l("div", {
 			"data-tooltip-id": "tooltip",
 			"data-tooltip-content": i,
 			"data-tooltip-placement": "top",
-			className: H.dynamic([["3104343331", [
+			className: W.dynamic([["3104343331", [
 				a ? "right" : "none",
 				f ? "30px" : 0,
 				d ? "30px" : 0,
@@ -1201,7 +1201,7 @@ function Q(e) {
 				onClick: (e) => {
 					e.preventDefault(), p();
 				},
-				className: H.dynamic([["3104343331", [
+				className: W.dynamic([["3104343331", [
 					a ? "right" : "none",
 					f ? "30px" : 0,
 					d ? "30px" : 0,
@@ -1216,7 +1216,7 @@ function Q(e) {
 				"tooltip-id": "button",
 				style: h,
 				onClick: () => p(),
-				className: H.dynamic([["3104343331", [
+				className: W.dynamic([["3104343331", [
 					a ? "right" : "none",
 					f ? "30px" : 0,
 					d ? "30px" : 0,
@@ -1230,7 +1230,7 @@ function Q(e) {
 				children: _
 			})
 		}),
-		/* @__PURE__ */ l(H, {
+		/* @__PURE__ */ l(W, {
 			id: "3104343331",
 			dynamic: [
 				a ? "right" : "none",
@@ -1253,7 +1253,7 @@ function Q(e) {
 	] });
 }
 // src/containers/confirm-delete.jsx
-var tn = {
+var en = {
 	overlay: { background: "rgba(0, 0, 0, 0.50)" },
 	content: {
 		background: "#FFFFFF",
@@ -1267,13 +1267,13 @@ var tn = {
 		paddingTop: "36px"
 	}
 };
-function nn(e) {
+function tn(e) {
 	let { closeModal: t, confirmDelete: n, entityName: r, isOpen: i } = e;
 	return /* @__PURE__ */ u(c, { children: [/* @__PURE__ */ l(o, {
 		isOpen: i,
 		onRequestClose: t,
 		contentLabel: "Modal",
-		style: tn,
+		style: en,
 		children: /* @__PURE__ */ u("div", {
 			className: "jsx-2938093575 confirm-delete",
 			children: [
@@ -1285,7 +1285,7 @@ function nn(e) {
 						"?"
 					]
 				}),
-				/* @__PURE__ */ l(Q, {
+				/* @__PURE__ */ l($, {
 					text: "Yes",
 					onClick: n,
 					style: {
@@ -1294,28 +1294,28 @@ function nn(e) {
 					},
 					hoverColor: "red"
 				}),
-				/* @__PURE__ */ l(Q, {
+				/* @__PURE__ */ l($, {
 					text: "No",
 					onClick: t
 				})
 			]
 		})
-	}), /* @__PURE__ */ l(H, {
+	}), /* @__PURE__ */ l(W, {
 		id: "2938093575",
 		children: ["h1.jsx-2938093575{color:#2C2F33;font-family:'TeachableSans-SemiBold';font-size:20px;line-height:27px;margin:auto;margin-bottom:30px;}"]
 	})] });
 }
 // src/containers/delete-button.jsx
-function rn(e) {
+function nn(e) {
 	let { styles: t, confirmDelete: n, disabled: r = !1, entityName: i } = e, [o, s] = a(!1);
 	return /* @__PURE__ */ u(c, { children: [
 		/* @__PURE__ */ l("a", {
 			style: t,
 			onClick: () => s(!0),
-			className: `jsx-1140610177 ${I.renderDisabledButtonClass(r)}`,
+			className: `jsx-1140610177 ${L.renderDisabledButtonClass(r)}`,
 			children: "Delete"
 		}),
-		/* @__PURE__ */ l(nn, {
+		/* @__PURE__ */ l(tn, {
 			isOpen: o,
 			entityName: i,
 			confirmDelete: (e) => {
@@ -1325,7 +1325,7 @@ function rn(e) {
 				s(!1);
 			}
 		}),
-		/* @__PURE__ */ l(H, {
+		/* @__PURE__ */ l(W, {
 			id: "1140610177",
 			children: [
 				"a.jsx-1140610177{float:right;color:#e9563d;background-color:white;border:solid 0.5px #e9563d;font-family:\"TeachableSans-Medium\";border-radius:100px;padding:15px 40px;font-size:12px;cursor:pointer;}",
@@ -1336,9 +1336,9 @@ function rn(e) {
 	] });
 }
 // src/containers/save-button.jsx
-function $(e) {
+function rn(e) {
 	let { onClick: t, disabled: n, changesToSave: r, justSaved: i, marginBottom: a = !1 } = e;
-	return /* @__PURE__ */ l(Q, {
+	return /* @__PURE__ */ l($, {
 		style: { width: "165px" },
 		onClick: t,
 		disabled: n || !r,
@@ -1350,7 +1350,7 @@ function $(e) {
 function an(e) {
 	let { entityName: t, confirmDelete: n, clickSave: r, disabled: i, changesToSave: a, justSaved: o, marginBottom: s = !1, children: c } = e;
 	return /* @__PURE__ */ u("div", { children: [
-		/* @__PURE__ */ l($, {
+		/* @__PURE__ */ l(rn, {
 			justSaved: o,
 			changesToSave: a,
 			disabled: i,
@@ -1359,7 +1359,7 @@ function an(e) {
 			},
 			marginBottom: s
 		}),
-		/* @__PURE__ */ l(rn, {
+		/* @__PURE__ */ l(nn, {
 			entityName: t,
 			confirmDelete: n
 		}),
@@ -1390,22 +1390,22 @@ function on(e) {
 					className: "jsx-2141275040",
 					children: t
 				}),
-				n && /* @__PURE__ */ l(Q, {
+				n && /* @__PURE__ */ l($, {
 					text: "Yes",
 					onClick: n,
 					marginRight: !0
 				}),
-				r && /* @__PURE__ */ l(Q, {
+				r && /* @__PURE__ */ l($, {
 					text: "No",
 					onClick: r
 				}),
-				i && /* @__PURE__ */ l(Q, {
+				i && /* @__PURE__ */ l($, {
 					text: "OK",
 					onClick: i
 				})
 			]
 		})
-	}), /* @__PURE__ */ l(H, {
+	}), /* @__PURE__ */ l(W, {
 		id: "2141275040",
 		children: ["h1.jsx-2141275040{color:#2C2F33;font-family:'TeachableSans-SemiBold';font-size:20px;line-height:27px;margin-bottom:20px;}"]
 	})] });
@@ -1420,7 +1420,7 @@ function cn({ parents: e = [], text: t, linkComponent: n = sn }) {
 	return /* @__PURE__ */ u("span", {
 		className: "jsx-1149041191 nested-header",
 		children: [
-			e.map(({ label: e, href: t }) => /* @__PURE__ */ u(U.Fragment, { children: [/* @__PURE__ */ l(n, {
+			e.map(({ label: e, href: t }) => /* @__PURE__ */ u(G.Fragment, { children: [/* @__PURE__ */ l(n, {
 				to: t,
 				children: e
 			}), /* @__PURE__ */ l(T, {
@@ -1431,7 +1431,7 @@ function cn({ parents: e = [], text: t, linkComponent: n = sn }) {
 				className: "jsx-1149041191",
 				children: t
 			}),
-			/* @__PURE__ */ l(H, {
+			/* @__PURE__ */ l(W, {
 				id: "1149041191",
 				children: [
 					".nested-header.jsx-1149041191{display:-webkit-inline-box;display:-webkit-inline-flex;display:-ms-inline-flexbox;display:inline-flex;-webkit-align-items:center;-webkit-box-align:center;-ms-flex-align:center;align-items:center;gap:6px;}",
@@ -1491,80 +1491,80 @@ function tr({ alphabetize: e, clickDelete: t, clickEdit: n, clickRow: r, columns
 		return e;
 	}, []);
 	t && !T.find((e) => e.isDeleteButton) && T.push({ isDeleteButton: !0 });
-	let [D, ee] = a(s ? T.find((e) => e.name === s) : T[0]);
+	let [D, O] = a(s ? T.find((e) => e.name === s) : T[0]);
 	T.length === 1 && (v = !1);
-	let O = !!h, k = O ? T.find((e) => e.name === y) || T[0] : D, A = (e) => ce(D.sortColumn || D.name, e, D), te = L.filterSearchText({
+	let k = !!h, ee = k ? T.find((e) => e.name === y) || T[0] : D, A = (e) => B(D.sortColumn || D.name, e, D), j = R.filterSearchText({
 		entities: g,
 		text: _,
 		property: D.name
-	}), j = E(te, [A.bind(this)], D.sortDir || "asc");
+	}), te = E(j, [A.bind(this)], D.sortDir || "asc");
 	return /* @__PURE__ */ u(c, { children: [/* @__PURE__ */ l("div", {
-		className: H.dynamic([["160235010", [f ? "fixed" : "auto"]]]) + " horizontal-scroll",
+		className: W.dynamic([["160235010", [f ? "fixed" : "auto"]]]) + " horizontal-scroll",
 		children: /* @__PURE__ */ u("table", {
 			style: b,
 			"data-test": S,
-			className: H.dynamic([["160235010", [f ? "fixed" : "auto"]]]) + " " + (!d && "no-hover" || ""),
+			className: W.dynamic([["160235010", [f ? "fixed" : "auto"]]]) + " " + (!d && "no-hover" || ""),
 			children: [/* @__PURE__ */ l("thead", {
-				className: H.dynamic([["160235010", [f ? "fixed" : "auto"]]]),
+				className: W.dynamic([["160235010", [f ? "fixed" : "auto"]]]),
 				children: /* @__PURE__ */ l("tr", {
-					className: H.dynamic([["160235010", [f ? "fixed" : "auto"]]]),
+					className: W.dynamic([["160235010", [f ? "fixed" : "auto"]]]),
 					children: T.map((e, t) => {
-						let { name: n, header: r, blankHeader: i, sortable: a = !0, centered: s } = e, c = i ? "" : r || G(n || ""), u = s ? "text-center" : "";
+						let { name: n, header: r, blankHeader: i, sortable: a = !0, centered: s } = e, c = i ? "" : r || q(n || ""), u = s ? "text-center" : "";
 						return v && a ? /* @__PURE__ */ l("th", {
 							style: un(e, o),
-							className: H.dynamic([["160235010", [f ? "fixed" : "auto"]]]) + " " + (u || ""),
+							className: W.dynamic([["160235010", [f ? "fixed" : "auto"]]]) + " " + (u || ""),
 							children: /* @__PURE__ */ l("div", {
 								onClick: () => {
-									O ? h(e) : ee(e);
+									k ? h(e) : O(e);
 								},
-								className: H.dynamic([["160235010", [f ? "fixed" : "auto"]]]) + " " + (L.sortClass(n, k) || ""),
+								className: W.dynamic([["160235010", [f ? "fixed" : "auto"]]]) + " " + (R.sortClass(n, ee) || ""),
 								children: c
 							})
 						}, t) : /* @__PURE__ */ l("th", {
 							style: un(e, o),
-							className: H.dynamic([["160235010", [f ? "fixed" : "auto"]]]) + " " + (u || ""),
+							className: W.dynamic([["160235010", [f ? "fixed" : "auto"]]]) + " " + (u || ""),
 							children: c
 						}, t);
 					})
 				})
 			}), /* @__PURE__ */ u("tbody", {
-				className: H.dynamic([["160235010", [f ? "fixed" : "auto"]]]),
+				className: W.dynamic([["160235010", [f ? "fixed" : "auto"]]]),
 				children: [/* @__PURE__ */ l("tr", {
-					className: H.dynamic([["160235010", [f ? "fixed" : "auto"]]]),
-					children: /* @__PURE__ */ l("td", { className: H.dynamic([["160235010", [f ? "fixed" : "auto"]]]) })
-				}), (!O && (v || e) ? j : te).concat(er(T, g)).map((e, i) => {
+					className: W.dynamic([["160235010", [f ? "fixed" : "auto"]]]),
+					children: /* @__PURE__ */ l("td", { className: W.dynamic([["160235010", [f ? "fixed" : "auto"]]]) })
+				}), (!k && (v || e) ? te : j).concat(er(T, g)).map((e, i) => {
 					let { isTotalRow: a } = e;
 					return /* @__PURE__ */ l("tr", {
 						style: dn(x, e),
-						className: H.dynamic([["160235010", [f ? "fixed" : "auto"]]]) + " " + (a && "total-row no-hover" || ""),
+						className: W.dynamic([["160235010", [f ? "fixed" : "auto"]]]) + " " + (a && "total-row no-hover" || ""),
 						children: T.map((o, s) => {
-							let { bold: c, boldIf: d, buttonText: m, clickButton: h, clickSwitch: g, displayFunction: _, isButton: v, isDeleteButton: y, isEditButton: b, isSwitch: x, switchChecked: S, switchDisabled: T = (e) => !1, name: E, redIf: D, displayIf: ee, useArrows: O, arrowsIf: k, clickLeft: A, clickRight: te, centered: j } = o;
-							if (ee && !ee(e)) return /* @__PURE__ */ l("td", { className: H.dynamic([["160235010", [f ? "fixed" : "auto"]]]) }, s);
+							let { bold: c, boldIf: d, buttonText: m, clickButton: h, clickSwitch: g, displayFunction: _, isButton: v, isDeleteButton: y, isEditButton: b, isSwitch: x, switchChecked: S, switchDisabled: T = (e) => !1, name: E, redIf: D, displayIf: O, useArrows: k, arrowsIf: ee, clickLeft: A, clickRight: j, centered: te } = o;
+							if (O && !O(e)) return /* @__PURE__ */ l("td", { className: W.dynamic([["160235010", [f ? "fixed" : "auto"]]]) }, s);
 							let M = [];
-							(a || c || d && d(e)) && M.push("bold"), D && D(e) && M.push("red"), j && M.push("text-center");
+							(a || c || d && d(e)) && M.push("bold"), D && D(e) && M.push("red"), te && M.push("text-center");
 							let N = M.join(" "), P = _ ? _(e) : e[E];
-							return a && (y || b || v || x) ? /* @__PURE__ */ l("td", { className: H.dynamic([["160235010", [f ? "fixed" : "auto"]]]) }, s) : y ? /* @__PURE__ */ l("td", {
-								className: H.dynamic([["160235010", [f ? "fixed" : "auto"]]]) + " button",
+							return a && (y || b || v || x) ? /* @__PURE__ */ l("td", { className: W.dynamic([["160235010", [f ? "fixed" : "auto"]]]) }, s) : y ? /* @__PURE__ */ l("td", {
+								className: W.dynamic([["160235010", [f ? "fixed" : "auto"]]]) + " button",
 								children: /* @__PURE__ */ l("div", {
 									onClick: () => t(e),
-									className: H.dynamic([["160235010", [f ? "fixed" : "auto"]]]) + " x-gray-circle"
+									className: W.dynamic([["160235010", [f ? "fixed" : "auto"]]]) + " x-gray-circle"
 								})
 							}, s) : b ? /* @__PURE__ */ l("td", {
-								className: H.dynamic([["160235010", [f ? "fixed" : "auto"]]]) + " button",
+								className: W.dynamic([["160235010", [f ? "fixed" : "auto"]]]) + " button",
 								children: /* @__PURE__ */ l("div", {
 									onClick: () => n(e),
-									className: H.dynamic([["160235010", [f ? "fixed" : "auto"]]]) + " edit-image"
+									className: W.dynamic([["160235010", [f ? "fixed" : "auto"]]]) + " edit-image"
 								})
 							}, s) : v ? /* @__PURE__ */ l("td", {
-								className: H.dynamic([["160235010", [f ? "fixed" : "auto"]]]) + " " + (N || ""),
+								className: W.dynamic([["160235010", [f ? "fixed" : "auto"]]]) + " " + (N || ""),
 								children: /* @__PURE__ */ l("div", {
 									onClick: () => h(e),
-									className: H.dynamic([["160235010", [f ? "fixed" : "auto"]]]) + " link-padding custom-button",
+									className: W.dynamic([["160235010", [f ? "fixed" : "auto"]]]) + " link-padding custom-button",
 									children: m
 								})
 							}, s) : x ? /* @__PURE__ */ l("td", {
-								className: H.dynamic([["160235010", [f ? "fixed" : "auto"]]]) + " " + (N || ""),
-								children: I.renderSwitchComponent({
+								className: W.dynamic([["160235010", [f ? "fixed" : "auto"]]]) + " " + (N || ""),
+								children: L.renderSwitchComponent({
 									onChange: (t) => {
 										g(e, t.target.checked);
 									},
@@ -1574,51 +1574,51 @@ function tr({ alphabetize: e, clickDelete: t, clickEdit: n, clickRow: r, columns
 									height: 24,
 									circleSize: 16
 								})
-							}, s) : O || k && k(e) ? /* @__PURE__ */ l("td", {
-								className: H.dynamic([["160235010", [f ? "fixed" : "auto"]]]) + " " + (N || ""),
+							}, s) : k || ee && ee(e) ? /* @__PURE__ */ l("td", {
+								className: W.dynamic([["160235010", [f ? "fixed" : "auto"]]]) + " " + (N || ""),
 								children: /* @__PURE__ */ u("div", {
 									"data-test": `${i}-${s}`,
-									className: H.dynamic([["160235010", [f ? "fixed" : "auto"]]]) + " link-padding",
+									className: W.dynamic([["160235010", [f ? "fixed" : "auto"]]]) + " link-padding",
 									children: [
 										/* @__PURE__ */ l("div", {
 											onClick: () => {
 												A(e);
 											},
-											className: H.dynamic([["160235010", [f ? "fixed" : "auto"]]]) + " arrow left-arrow"
+											className: W.dynamic([["160235010", [f ? "fixed" : "auto"]]]) + " arrow left-arrow"
 										}),
 										/* @__PURE__ */ l("p", {
-											className: H.dynamic([["160235010", [f ? "fixed" : "auto"]]]) + " arrows-cell-value",
+											className: W.dynamic([["160235010", [f ? "fixed" : "auto"]]]) + " arrows-cell-value",
 											children: P
 										}),
 										/* @__PURE__ */ l("div", {
 											onClick: () => {
-												te(e);
+												j(e);
 											},
-											className: H.dynamic([["160235010", [f ? "fixed" : "auto"]]]) + " arrow right-arrow"
+											className: W.dynamic([["160235010", [f ? "fixed" : "auto"]]]) + " arrow right-arrow"
 										})
 									]
 								})
 							}, s) : p ? r ? /* @__PURE__ */ l("td", {
-								className: H.dynamic([["160235010", [f ? "fixed" : "auto"]]]) + " " + (N || ""),
+								className: W.dynamic([["160235010", [f ? "fixed" : "auto"]]]) + " " + (N || ""),
 								children: /* @__PURE__ */ l("div", {
 									onClick: () => {
 										r(e);
 									},
-									className: H.dynamic([["160235010", [f ? "fixed" : "auto"]]]) + " link-padding pointer",
+									className: W.dynamic([["160235010", [f ? "fixed" : "auto"]]]) + " link-padding pointer",
 									children: P
 								})
 							}, s) : /* @__PURE__ */ l("td", {
-								className: H.dynamic([["160235010", [f ? "fixed" : "auto"]]]) + " " + (N || ""),
+								className: W.dynamic([["160235010", [f ? "fixed" : "auto"]]]) + " " + (N || ""),
 								children: /* @__PURE__ */ l("a", {
 									href: `/${C}/${w ? e[w] : e.id}`,
-									className: H.dynamic([["160235010", [f ? "fixed" : "auto"]]]),
+									className: W.dynamic([["160235010", [f ? "fixed" : "auto"]]]),
 									children: P
 								})
 							}, s) : /* @__PURE__ */ l("td", {
-								className: H.dynamic([["160235010", [f ? "fixed" : "auto"]]]) + " " + (N || ""),
+								className: W.dynamic([["160235010", [f ? "fixed" : "auto"]]]) + " " + (N || ""),
 								children: /* @__PURE__ */ l("div", {
 									"data-test": `${i}-${s}`,
-									className: H.dynamic([["160235010", [f ? "fixed" : "auto"]]]) + " link-padding",
+									className: W.dynamic([["160235010", [f ? "fixed" : "auto"]]]) + " link-padding",
 									children: P
 								})
 							}, s);
@@ -1627,7 +1627,7 @@ function tr({ alphabetize: e, clickDelete: t, clickEdit: n, clickRow: r, columns
 				})]
 			})]
 		})
-	}), /* @__PURE__ */ l(H, {
+	}), /* @__PURE__ */ l(W, {
 		id: "160235010",
 		dynamic: [f ? "fixed" : "auto"],
 		children: [
@@ -1664,7 +1664,7 @@ function nr(e) {
 		style: r,
 		className: `jsx-1485694725 warning-box${n ? ` ${n}` : ""}`,
 		children: t
-	}), /* @__PURE__ */ l(H, {
+	}), /* @__PURE__ */ l(W, {
 		id: "1485694725",
 		children: [".warning-box.jsx-1485694725{background-color:#f2f5a9;padding:18px 16px;border-radius:6px;box-shadow:1px 2px 3px 0px #a9a9a9;font-family:\"TeachableSans-SemiBold\";}"]
 	})] });
@@ -1672,7 +1672,7 @@ function nr(e) {
 // src/containers/utils/use-job.js
 var rr = () => {
 	let [e, t] = a(null), [n, r] = a(!1), i = e?.status === "running";
-	return Y(() => {
+	return lt(() => {
 		if (!i) return;
 		let n = window.setInterval(() => {
 			fetch(`/api/jobs/${e.id}`).then((e) => e.ok ? e.json() : null).catch(() => null).then((e) => {
@@ -1680,7 +1680,7 @@ var rr = () => {
 			});
 		}, 1500);
 		return () => window.clearInterval(n);
-	}, [e?.id, i]), Y(() => {
+	}, [e?.id, i]), lt(() => {
 		if (e?.status !== "success") return;
 		let { metadata: t = {} } = e;
 		!t.useErrorsModalOnSuccess && !t.showSuccessMessageModal && r(!1), t.url && (window.location.href = t.url);
@@ -1707,105 +1707,109 @@ ir = ({ width: e, height: t }) => ({
 	}
 }), ar = (e) => Object.values(e).some((e) => Array.isArray(e) ? e.length > 0 : !!e);
 function or(e) {
-	let { children: t, entityName: n, header: r, headerParents: i, linkComponent: s, includeNewButton: c, includeExportButton: d, includeSearchBar: p = !0, modalDimensions: h, modalRows: g, addButtonText: _, data: v, perPage: w = 14, debounceDelay: T = 300, filterModalDimensions: E = {
+	let { children: t, entityName: n, header: r, headerParents: i, linkComponent: s, beforeSearchBar: c, includeNewButton: d, includeExportButton: p, includeSearchBar: h = !0, modalDimensions: g, modalRows: _, addButtonText: v, data: w, perPage: T = 14, debounceDelay: E = 300, filterModalDimensions: D = {
 		width: 1e3,
 		height: 420
-	}, links: D = !0, defaultSortColumn: ee, filterParam: O, filterRows: k, preserveFilter: A, embedded: te } = e, j = e.entityNamePlural || `${n}s`, M = e.directory || m(j), N = f(j), P = e.columns.map((e) => typeof e == "string" ? { name: e } : e), [F, ne] = a(!0), [re, ie] = a([]), [ae, L] = a(""), [R, ce] = a(""), [le, z] = a(1), de = P.find((e) => e.name === ee) || P[0], [B, V] = a(de.name), [et, W] = a(de.sortDir || "asc"), [tt, nt] = a(1), [rt, it] = a(0), [K, q] = a(!1), [at, J] = a(!1), [ot, st] = a(!1), [lt, dt] = a({}), en = `${j}Filter`, [X, Z] = a(() => {
-		if (!A) return {};
+	}, links: O = !0, defaultSortColumn: k, filterParam: ee, filterRows: A, preserveFilter: j, embedded: te } = e, M = e.entityNamePlural || `${n}s`, N = e.directory || m(M), P = f(M), F = e.columns.map((e) => typeof e == "string" ? { name: e } : e), [I, ne] = a(!0), [re, ie] = a([]), [R, z] = a(""), [B, se] = a(""), [V, H] = a(1), le = F.find((e) => e.name === k) || F[0], [U, ue] = a(le.name), [K, de] = a(le.sortDir || "asc"), [et, tt] = a(1), [nt, J] = a(0), [Y, rt] = a(!1), [it, X] = a(!1), [at, st] = a(!1), [ut, dt] = a({}), Z = `${M}Filter`, [Q, $] = a(() => {
+		if (!j) return {};
 		try {
-			return JSON.parse(localStorage.getItem(en)) || {};
+			return JSON.parse(localStorage.getItem(Z)) || {};
 		} catch {
 			return {};
 		}
-	}), { startJob: Q, jobModalProps: tn } = rr(), nn = U.Children.toArray(t), rn = nn.find((e) => e.props.initialEntity), $ = nn.find((e) => !e.props.initialEntity), an = rn && U.cloneElement(rn, {
+	}), { startJob: en, jobModalProps: tn } = rr(), nn = G.Children.toArray(t), rn = nn.find((e) => e.props.initialEntity), an = nn.find((e) => !e.props.initialEntity), on = rn && G.cloneElement(rn, {
 		entityName: n,
-		entityNamePlural: j,
+		entityNamePlural: M,
 		callback: () => {
-			dr();
+			ei();
 		}
-	}), on = () => st(!0), sn = () => st(!1), un = (e) => {
-		Z(e), z(1), sn(), A && localStorage.setItem(en, JSON.stringify(e));
-	}, dn = !!($ && $.props.fields), er = $ && U.cloneElement($, {
-		...lt,
-		...dn ? {
-			rows: k,
-			entityNamePlural: j
+	}), sn = () => st(!0), un = () => st(!1), dn = (e) => {
+		$(e), H(1), un(), j && localStorage.setItem(Z, JSON.stringify(e));
+	}, er = !!(an && an.props.fields), or = an && G.cloneElement(an, {
+		...ut,
+		...er ? {
+			rows: A,
+			entityNamePlural: M
 		} : {},
-		values: X,
-		onClose: un
-	}), or = ar(X);
-	Y(() => {
-		let e = ae.trim();
-		if (e === R) return;
+		values: Q,
+		onClose: dn
+	}), sr = ar(Q);
+	lt(() => {
+		let e = R.trim();
+		if (e === B) return;
 		let t = window.setTimeout(() => {
-			ce(e), z(1);
-		}, T);
+			se(e), H(1);
+		}, E);
 		return () => window.clearTimeout(t);
-	}, [ae]);
-	let sr = P.find((e) => e.name === B) || P[0], lr = (e) => {
-		e.name === B ? W((e) => e === "asc" ? "desc" : "asc") : (V(e.name), W(e.sortDir || "asc")), z(1);
-	}, ur = {
-		...v,
-		...O ? { [O]: X } : X,
-		search: R,
-		orderBy: sr.dbName || m(sr.name),
-		orderDir: et
+	}, [R]);
+	let lr = F.find((e) => e.name === U) || F[0], ur = (e) => {
+		e.name === U ? de((e) => e === "asc" ? "desc" : "asc") : (ue(e.name), de(e.sortDir || "asc")), H(1);
+	}, dr = {
+		...w,
+		...ee ? { [ee]: Q } : Q,
+		search: B,
+		orderBy: lr.dbName || m(lr.name),
+		orderDir: K
 	};
-	Y(() => {
+	lt(() => {
 		let e = !1;
-		return ne(!0), ut({
-			directory: M,
+		return ne(!0), ct({
+			directory: N,
 			data: {
-				...ur,
-				page: le,
-				perPage: w
+				...dr,
+				page: V,
+				perPage: T
 			}
 		}).then((t) => {
 			if (e) return;
-			let { [N]: n, pagination: r, ...i } = t;
-			ie(n), dt(i), z(r.page), nt(r.pageCount), ne(!1), q(!0);
+			let { [P]: n, pagination: r, ...i } = t;
+			ie(n), dt(i), H(r.page), tt(r.pageCount), ne(!1), rt(!0);
 		}), () => {
 			e = !0;
 		};
 	}, [
-		R,
-		le,
 		B,
-		et,
-		X,
-		rt
+		V,
+		U,
+		K,
+		Q,
+		nt
 	]);
-	let dr = () => {
-		J(!1), it((e) => e + 1);
-	}, ei = () => {
-		ne(!0), ct(`/api/${M}/export`, {
+	let ei = () => {
+		X(!1), J((e) => e + 1);
+	}, ti = () => {
+		ne(!0), ot(`/api/${N}/export`, {
 			method: "POST",
-			data: ur
+			data: dr
 		}).then((e) => {
-			ne(!1), Q(e.job);
+			ne(!1), en(e.job);
 		});
-	}, ti = _ || `Add ${G(n)}`, ni = `Export ${G(j)}`;
-	return K ? /* @__PURE__ */ u("div", {
-		className: "jsx-364648897 handy-component debounced-search-index",
+	}, ni = v || `Add ${q(n)}`, ri = `Export ${q(M)}`;
+	return Y ? /* @__PURE__ */ u("div", {
+		className: "jsx-219379951 handy-component debounced-search-index",
 		children: [
 			/* @__PURE__ */ u("div", {
-				className: "jsx-364648897 header-row",
+				className: "jsx-219379951 header-row",
 				children: [
 					/* @__PURE__ */ l("h1", {
-						className: "jsx-364648897",
+						className: "jsx-219379951",
 						children: i ? /* @__PURE__ */ l(cn, {
 							parents: i,
-							text: r || G(j),
+							text: r || q(M),
 							linkComponent: s
-						}) : r || G(j)
+						}) : r || q(M)
 					}),
-					p && /* @__PURE__ */ l(ue, {
+					c && /* @__PURE__ */ l("div", {
+						className: "jsx-219379951 before-search-bar",
+						children: c
+					}),
+					h && /* @__PURE__ */ l(ce, {
 						onChange: (e) => {
-							L(e.target.value);
+							z(e.target.value);
 						},
-						value: ae,
+						value: R,
 						onClear: () => {
-							L(""), R !== "" && (ce(""), z(1));
+							z(""), B !== "" && (se(""), H(1));
 						},
 						style: {
 							float: "none",
@@ -1813,36 +1817,36 @@ function or(e) {
 						}
 					}),
 					/* @__PURE__ */ u("div", {
-						className: "jsx-364648897 icon-buttons",
+						className: "jsx-219379951 icon-buttons",
 						children: [
-							c && /* @__PURE__ */ l(y, {
+							d && /* @__PURE__ */ l(y, {
 								onClick: () => {
-									J(!0);
+									X(!0);
 								},
-								disabled: F,
-								"aria-label": ti,
-								title: ti,
+								disabled: I,
+								"aria-label": ni,
+								title: ni,
 								children: /* @__PURE__ */ l(b, { sx: {
 									fontSize: 26,
 									display: "block"
 								} })
 							}),
-							er && /* @__PURE__ */ l(y, {
-								className: or ? "filter-active" : void 0,
-								onClick: on,
-								disabled: F,
+							or && /* @__PURE__ */ l(y, {
+								className: sr ? "filter-active" : void 0,
+								onClick: sn,
+								disabled: I,
 								"aria-label": "Filter",
-								title: or ? "Filter (active)" : "Filter",
-								children: /* @__PURE__ */ l(or ? S : C, { sx: {
+								title: sr ? "Filter (active)" : "Filter",
+								children: /* @__PURE__ */ l(sr ? S : C, { sx: {
 									fontSize: 26,
 									display: "block"
 								} })
 							}),
-							d && /* @__PURE__ */ l(y, {
-								onClick: ei,
-								disabled: F,
-								"aria-label": ni,
-								title: ni,
+							p && /* @__PURE__ */ l(y, {
+								onClick: ti,
+								disabled: I,
+								"aria-label": ri,
+								title: ri,
 								children: /* @__PURE__ */ l(x, { sx: {
 									fontSize: 26,
 									display: "block"
@@ -1853,63 +1857,64 @@ function or(e) {
 				]
 			}),
 			re.length > 0 ? /* @__PURE__ */ u("div", {
-				className: "jsx-364648897 white-box",
+				className: "jsx-219379951 white-box",
 				children: [
-					/* @__PURE__ */ l(ln, { visible: F }),
-					/* @__PURE__ */ l(oe, { visible: F }),
+					/* @__PURE__ */ l(ln, { visible: I }),
+					/* @__PURE__ */ l(ae, { visible: I }),
 					/* @__PURE__ */ l(tr, {
-						columns: P,
+						columns: F,
 						rows: re,
 						searchText: "",
-						sortedColumn: B,
-						onClickHeader: lr,
-						links: D,
-						urlPrefix: m(j)
+						sortedColumn: U,
+						onClickHeader: ur,
+						links: O,
+						urlPrefix: m(M)
 					}),
 					/* @__PURE__ */ l(cr, {
-						page: le,
-						pageCount: tt,
-						disabled: F,
-						onChange: z
+						page: V,
+						pageCount: et,
+						disabled: I,
+						onChange: H
 					})
 				]
 			}) : /* @__PURE__ */ l(nr, { children: "No results to display." }),
-			c && /* @__PURE__ */ l(o, {
-				isOpen: at,
+			d && /* @__PURE__ */ l(o, {
+				isOpen: it,
 				onRequestClose: () => {
-					J(!1);
+					X(!1);
 				},
 				contentLabel: "Modal",
-				style: I.newEntityModalStyles(h, g),
-				children: an
+				style: L.newEntityModalStyles(g, _),
+				children: on
 			}),
-			er && /* @__PURE__ */ l(o, {
-				isOpen: ot,
-				onRequestClose: sn,
+			or && /* @__PURE__ */ l(o, {
+				isOpen: at,
+				onRequestClose: un,
 				contentLabel: "Filter",
-				style: dn ? I.searchModalStyles(E, k) : ir(E),
-				children: er
+				style: er ? L.searchModalStyles(D, A) : ir(D),
+				children: or
 			}),
-			/* @__PURE__ */ l(se, { ...tn }),
-			/* @__PURE__ */ l(H, {
-				id: "364648897",
+			/* @__PURE__ */ l(oe, { ...tn }),
+			/* @__PURE__ */ l(W, {
+				id: "219379951",
 				children: [
-					".debounced-search-index.jsx-364648897 .white-box.jsx-364648897{padding-top:32px;padding-bottom:32px;}",
-					".debounced-search-index.jsx-364648897 thead th{padding-bottom:19px;white-space:nowrap;}",
-					".debounced-search-index.jsx-364648897 th:not(:last-child),.debounced-search-index.jsx-364648897 td:not(:last-child){padding-right:30px;}",
-					".header-row.jsx-364648897{display:-webkit-box;display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-align-items:flex-start;-webkit-box-align:flex-start;-ms-flex-align:flex-start;align-items:flex-start;}",
-					"h1.jsx-364648897{-webkit-flex:1;-ms-flex:1;flex:1;display:-webkit-box;display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-align-items:center;-webkit-box-align:center;-ms-flex-align:center;align-items:center;height:49px;margin:0;}",
-					".icon-buttons.jsx-364648897{display:-webkit-box;display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-align-items:center;-webkit-box-align:center;-ms-flex-align:center;align-items:center;gap:10px;height:49px;margin-left:10px;}",
-					".icon-buttons.jsx-364648897 .MuiIconButton-root{color:rgba( 0, 0, 0, 0.9 );-webkit-transition:color 150ms;transition:color 150ms;}",
-					".icon-buttons.jsx-364648897 .MuiIconButton-root:hover{background-color:transparent;color:var(--highlight-color,#000);}",
-					".icon-buttons.jsx-364648897 .MuiIconButton-root.filter-active,.icon-buttons.jsx-364648897 .MuiIconButton-root.filter-active:hover{color:red;}",
-					".icon-buttons.jsx-364648897 .MuiIconButton-root.Mui-disabled{color:rgba(0,0,0,0.26);}"
+					".debounced-search-index.jsx-219379951 .white-box.jsx-219379951{padding-top:32px;padding-bottom:32px;}",
+					".debounced-search-index.jsx-219379951 thead th{padding-bottom:19px;white-space:nowrap;}",
+					".debounced-search-index.jsx-219379951 th:not(:last-child),.debounced-search-index.jsx-219379951 td:not(:last-child){padding-right:30px;}",
+					".header-row.jsx-219379951{display:-webkit-box;display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-align-items:flex-start;-webkit-box-align:flex-start;-ms-flex-align:flex-start;align-items:flex-start;}",
+					"h1.jsx-219379951{-webkit-flex:1;-ms-flex:1;flex:1;display:-webkit-box;display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-align-items:center;-webkit-box-align:center;-ms-flex-align:center;align-items:center;height:49px;margin:0;}",
+					".before-search-bar.jsx-219379951{display:-webkit-box;display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-align-items:center;-webkit-box-align:center;-ms-flex-align:center;align-items:center;height:49px;margin-right:20px;}",
+					".icon-buttons.jsx-219379951{display:-webkit-box;display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-align-items:center;-webkit-box-align:center;-ms-flex-align:center;align-items:center;gap:10px;height:49px;margin-left:10px;}",
+					".icon-buttons.jsx-219379951 .MuiIconButton-root{color:rgba( 0, 0, 0, 0.9 );-webkit-transition:color 150ms;transition:color 150ms;}",
+					".icon-buttons.jsx-219379951 .MuiIconButton-root:hover{background-color:transparent;color:var(--highlight-color,#000);}",
+					".icon-buttons.jsx-219379951 .MuiIconButton-root.filter-active,.icon-buttons.jsx-219379951 .MuiIconButton-root.filter-active:hover{color:red;}",
+					".icon-buttons.jsx-219379951 .MuiIconButton-root.Mui-disabled{color:rgba(0,0,0,0.26);}"
 				]
 			})
 		]
 	}) : /* @__PURE__ */ u("div", {
 		className: `jsx-367227714 initial-load${te ? " embedded" : ""}`,
-		children: [/* @__PURE__ */ l(oe, { visible: !0 }), /* @__PURE__ */ l(H, {
+		children: [/* @__PURE__ */ l(ae, { visible: !0 }), /* @__PURE__ */ l(W, {
 			id: "367227714",
 			children: [".initial-load.jsx-367227714{position:absolute;inset:0;}", ".initial-load.embedded.jsx-367227714{position:relative;height:200px;}"]
 		})]
@@ -1972,7 +1977,7 @@ function cr({ page: e, pageCount: t, disabled: n, onChange: r }) {
 					display: "block"
 				} })
 			}),
-			/* @__PURE__ */ l(H, {
+			/* @__PURE__ */ l(W, {
 				id: "4233951203",
 				children: [
 					".page-links.jsx-4233951203{display:-webkit-box;display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-box-pack:center;-webkit-justify-content:center;-ms-flex-pack:center;justify-content:center;-webkit-align-items:center;-webkit-box-align:center;-ms-flex-align:center;align-items:center;gap:4px;margin-top:10px;padding-top:13.5px;border-top:1px solid #e4e9ed;font-size:12px;}",
@@ -1997,42 +2002,42 @@ function lr(e) {
 	return r ? /* @__PURE__ */ u(c, { children: [/* @__PURE__ */ l("div", {
 		style: i,
 		className: "jsx-105640561 spinner handy-component-spinner"
-	}), /* @__PURE__ */ l(H, {
+	}), /* @__PURE__ */ l(W, {
 		id: "105640561",
 		children: [".jsx-105640561{position:absolute;background-position:center;opacity:0.75;}"]
 	})] }) : null;
 }
 // src/containers/full-index.jsx
 function ur(e) {
-	let { children: t, entityName: n, header: r, includeNewButton: i, includeSearchBar: s = !0, modalDimensions: c, modalRows: d, addButtonText: p } = e, h = e.entityNamePlural || `${n}s`, g = e.directory || m(h), _ = f(h), v = e.columns.map((e) => typeof e == "string" ? { name: e } : e), [y, b] = a(!0), [x, S] = a([]), [C, w] = a(""), [T, E] = a(!1), D = U.Children.map(t, (e) => U.cloneElement(e, {
+	let { children: t, entityName: n, header: r, includeNewButton: i, includeSearchBar: s = !0, modalDimensions: c, modalRows: d, addButtonText: p } = e, h = e.entityNamePlural || `${n}s`, g = e.directory || m(h), _ = f(h), v = e.columns.map((e) => typeof e == "string" ? { name: e } : e), [y, b] = a(!0), [x, S] = a([]), [C, w] = a(""), [T, E] = a(!1), D = G.Children.map(t, (e) => G.cloneElement(e, {
 		entityName: n,
 		entityNamePlural: h,
 		callback: (e) => {
-			ee(e);
+			O(e);
 		}
 	}));
-	Y(() => {
+	lt(() => {
 		fetch(`/api/${g}`).then((e) => e.json()).then((e) => {
 			S(e[_]), b(!1);
 		});
 	}, []);
-	let ee = (e) => {
+	let O = (e) => {
 		E(!1), S(e);
 	};
 	return /* @__PURE__ */ u("div", {
 		className: "handy-component full-index",
 		children: [
-			/* @__PURE__ */ l("h1", { children: r || G(h) }),
-			i && /* @__PURE__ */ l(Q, {
+			/* @__PURE__ */ l("h1", { children: r || q(h) }),
+			i && /* @__PURE__ */ l($, {
 				onClick: () => {
 					E(!0);
 				},
-				text: p || `Add ${G(n)}`,
+				text: p || `Add ${q(n)}`,
 				disabled: y,
 				float: !0,
 				className: "add-button"
 			}),
-			s && /* @__PURE__ */ l(ue, {
+			s && /* @__PURE__ */ l(ce, {
 				margin: i,
 				onChange: (e) => {
 					w(e.target.value);
@@ -2059,7 +2064,7 @@ function ur(e) {
 					E(!1);
 				},
 				contentLabel: "Modal",
-				style: I.newEntityModalStyles(c, d),
+				style: L.newEntityModalStyles(c, d),
 				children: D
 			})
 		]
@@ -2071,7 +2076,7 @@ function dr(e) {
 	return /* @__PURE__ */ u(c, { children: [/* @__PURE__ */ l("a", {
 		style: n,
 		onClick: r,
-		className: H.dynamic([["412713471", [
+		className: W.dynamic([["412713471", [
 			p,
 			p,
 			d ? "right" : "none",
@@ -2079,9 +2084,9 @@ function dr(e) {
 			o ? "30px" : 0,
 			s ? "30px" : 0,
 			p
-		]]]) + ` ${I.renderDisabledButtonClass(i)}`,
+		]]]) + ` ${L.renderDisabledButtonClass(i)}`,
 		children: t
-	}), /* @__PURE__ */ l(H, {
+	}), /* @__PURE__ */ l(W, {
 		id: "412713471",
 		dynamic: [
 			p,
@@ -2111,27 +2116,27 @@ function ei(e) {
 	};
 	return /* @__PURE__ */ u(c, { children: [/* @__PURE__ */ u("div", {
 		style: i,
-		className: H.dynamic([["3592450809", [s ? 15 : 30]]]),
+		className: W.dynamic([["3592450809", [s ? 15 : 30]]]),
 		children: [/* @__PURE__ */ l("ul", {
-			"data-test": it(g),
-			className: H.dynamic([["3592450809", [s ? 15 : 30]]]),
+			"data-test": nt(g),
+			className: W.dynamic([["3592450809", [s ? 15 : 30]]]),
 			children: (p ? t.sort((e, t) => _(e).localeCompare(_(t))) : t).map((e, t) => /* @__PURE__ */ u("li", {
 				style: v(m, e),
-				className: H.dynamic([["3592450809", [s ? 15 : 30]]]) + " " + ((h ? "highlight" : "") || ""),
+				className: W.dynamic([["3592450809", [s ? 15 : 30]]]) + " " + ((h ? "highlight" : "") || ""),
 				children: [_(e), r && /* @__PURE__ */ l("div", {
 					onClick: () => {
 						r(e);
 					},
-					className: H.dynamic([["3592450809", [s ? 15 : 30]]]) + " x-gray-circle"
+					className: W.dynamic([["3592450809", [s ? 15 : 30]]]) + " x-gray-circle"
 				})]
 			}, t))
 		}), s && /* @__PURE__ */ l(dr, {
-			text: f || `Add ${G(d)}`,
+			text: f || `Add ${q(d)}`,
 			onClick: () => {
 				s();
 			}
 		})]
-	}), /* @__PURE__ */ l(H, {
+	}), /* @__PURE__ */ l(W, {
 		id: "3592450809",
 		dynamic: [s ? 15 : 30],
 		children: [
@@ -2147,14 +2152,14 @@ function ei(e) {
 function ti(e) {
 	let { entityName: t, entityNamePlural: n, entities: r, clickDelete: i, clickAdd: o, onReorder: s, displayFunction: d, displayProperty: f, style: p, highlight: m = !1 } = e, h = n || `${t}s`, [g, _] = a(null), [v, y] = a(r);
 	r !== v && (y(r), _(null));
-	let b = g || le(r, "order"), x = !!s && b.length > 1, S = te(A(O), A(ee, { coordinateGetter: N })), C = () => document.body.classList.add("handy-dragging"), w = () => document.body.classList.remove("handy-dragging");
+	let b = g || se(r, "order"), x = !!s && b.length > 1, S = j(A(k), A(O, { coordinateGetter: N })), C = () => document.body.classList.add("handy-dragging"), w = () => document.body.classList.remove("handy-dragging");
 	return /* @__PURE__ */ u(c, { children: [/* @__PURE__ */ u("div", {
 		style: p,
 		className: "jsx-575401391",
 		children: [/* @__PURE__ */ l(D, {
 			sensors: S,
-			collisionDetection: k,
-			modifiers: [re, ne],
+			collisionDetection: ee,
+			modifiers: [ne, I],
 			onDragStart: C,
 			onDragEnd: ({ active: e, over: t }) => {
 				if (w(), !t || e.id === t.id) return;
@@ -2166,11 +2171,11 @@ function ti(e) {
 			},
 			onDragCancel: w,
 			accessibility: { container: document.body },
-			children: /* @__PURE__ */ l(j, {
+			children: /* @__PURE__ */ l(te, {
 				items: b.map((e) => e.id),
 				strategy: F,
 				children: /* @__PURE__ */ l("ul", {
-					"data-test": it(h),
+					"data-test": nt(h),
 					className: "jsx-575401391",
 					children: b.map((e) => /* @__PURE__ */ l(ni, {
 						entity: e,
@@ -2182,12 +2187,12 @@ function ti(e) {
 				})
 			})
 		}), /* @__PURE__ */ l(dr, {
-			text: `Add ${G(t)}`,
+			text: `Add ${q(t)}`,
 			onClick: () => {
 				o();
 			}
 		})]
-	}), /* @__PURE__ */ l(H, {
+	}), /* @__PURE__ */ l(W, {
 		id: "575401391",
 		children: ["ul.jsx-575401391{display:-webkit-box;display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-flex-direction:column;-ms-flex-direction:column;flex-direction:column;gap:7px;padding:11px;border:1px solid #e4e9ed;border-radius:5px;margin-bottom:15px;}", "body.handy-dragging,body.handy-dragging *{cursor:-webkit-grabbing !important;cursor:-moz-grabbing !important;cursor:grabbing !important;}"]
 	})] });
@@ -2200,7 +2205,7 @@ function ni({ entity: e, text: t, reorderable: n, highlight: r, clickDelete: i }
 	return /* @__PURE__ */ u(c, { children: [/* @__PURE__ */ u("li", {
 		ref: s,
 		style: {
-			transform: ie.Translate.toString(f),
+			transform: re.Translate.toString(f),
 			transition: p
 		},
 		"data-id": e.id,
@@ -2222,7 +2227,7 @@ function ni({ entity: e, text: t, reorderable: n, highlight: r, clickDelete: i }
 				className: "jsx-2359488772 x-gray-circle"
 			})
 		]
-	}), /* @__PURE__ */ l(H, {
+	}), /* @__PURE__ */ l(W, {
 		id: "2359488772",
 		children: [
 			"li.jsx-2359488772{padding:4px;position:relative;border-radius:3px;}",
@@ -2245,7 +2250,7 @@ function ri(e) {
 			},
 			className: "jsx-3767672847 x-gray-circle"
 		})]
-	}), /* @__PURE__ */ l(H, {
+	}), /* @__PURE__ */ l(W, {
 		id: "3767672847",
 		children: ["li.jsx-3767672847{position:relative;border:1px solid #E4E9ED;border-radius:5px;padding:15px;margin-bottom:15px;}", ".x-gray-circle.jsx-3767672847{display:inline-block;position:absolute;right:15px;background-size:contain;width:17px;height:17px;cursor:pointer;}"]
 	})] });
@@ -2253,7 +2258,7 @@ function ri(e) {
 // src/containers/message.jsx
 function ii() {
 	let [e, t] = a(""), [n, r] = a("");
-	if (Y(() => {
+	if (lt(() => {
 		let e = localStorage.getItem("message");
 		e && (t(e), r(localStorage.getItem("message-color")), localStorage.removeItem("message"), localStorage.removeItem("message-color"));
 	}, []), e) {
@@ -2269,7 +2274,7 @@ function ii() {
 				className: "jsx-2007065630",
 				children: e
 			}, t))]
-		}), /* @__PURE__ */ l(H, {
+		}), /* @__PURE__ */ l(W, {
 			id: "2007065630",
 			children: [
 				".message-box.jsx-2007065630{position:relative;background:#FFFFFF;padding:18px 16px;border-radius:6px;box-shadow:1px 2px 3px 0px #E6E9EC;margin-bottom:30px;}",
@@ -2297,7 +2302,7 @@ function ai(e) {
 			className: "jsx-2938093575",
 			children: t
 		})]
-	}), /* @__PURE__ */ l(H, {
+	}), /* @__PURE__ */ l(W, {
 		id: "2938093575",
 		children: ["h1.jsx-2938093575{color:#2C2F33;font-family:'TeachableSans-SemiBold';font-size:20px;line-height:27px;margin:auto;margin-bottom:30px;}"]
 	})] });
@@ -2328,14 +2333,14 @@ li = {
 	searchable: !1,
 	showSelectedItems: !1
 }, ui = (e, t) => {
-	new ae(e, li).update();
+	new ie(e, li).update();
 	let n = (e) => {
 		e.stopPropagation(), t(e);
 	};
 	e.addEventListener("change", n), e._niceSelectChange = n;
 }, di = (e) => {
 	document.querySelectorAll(e.selector).forEach((e) => {
-		e._niceSelect?.destroy(), delete e._niceSelect, e.removeEventListener("change", ae.prototype.update), e._niceSelectChange && (e.removeEventListener("change", e._niceSelectChange), delete e._niceSelectChange);
+		e._niceSelect?.destroy(), delete e._niceSelect, e.removeEventListener("change", ie.prototype.update), e._niceSelectChange && (e.removeEventListener("change", e._niceSelectChange), delete e._niceSelectChange);
 	});
 }, ea = (e) => {
 	di(e), document.querySelectorAll(e.selector).forEach((t) => ui(t, e.func));
@@ -2345,7 +2350,7 @@ li = {
 	});
 }, 
 // src/containers/simple-details.jsx
-na, ra = class extends lt {
+na, ra = class extends st {
 	constructor(e) {
 		super(e), na = this.props.entityNamePlural || `${this.props.entityName}s`;
 		let t = {
@@ -2360,12 +2365,12 @@ na, ra = class extends lt {
 		}), this.state = t;
 	}
 	componentDidMount() {
-		let { entityName: e, fetchData: t } = this.props, [n, r] = q();
+		let { entityName: e, fetchData: t } = this.props, [n, r] = Y();
 		fetch(`/api/${r}/${n}`).then((e) => e.json()).then((n) => {
 			let r = {
 				spinner: !1,
 				[e]: n[e],
-				[`${e}Saved`]: K(n[e]),
+				[`${e}Saved`]: J(n[e]),
 				changesToSave: !1
 			};
 			t && t.forEach((e) => {
@@ -2373,7 +2378,7 @@ na, ra = class extends lt {
 			}), this.setState(r, () => {
 				ta({
 					selector: "select",
-					func: Z.changeDropdownField.bind(this)
+					func: Q.changeDropdownField.bind(this)
 				});
 			});
 		});
@@ -2394,8 +2399,8 @@ na, ra = class extends lt {
 			spinner: !0,
 			justSaved: !0
 		}, () => {
-			let [t, i] = q(), a = ((e, t) => (t.flat().forEach((t) => {
-				t.removeFinanceSymbols && (e[t.property] = W(e[t.property]));
+			let [t, i] = Y(), a = ((e, t) => (t.flat().forEach((t) => {
+				t.removeFinanceSymbols && (e[t.property] = K(e[t.property]));
 			}), e))(this.state[e], n);
 			fetch(`/api/${i}/${t}`, {
 				method: "PATCH",
@@ -2403,7 +2408,7 @@ na, ra = class extends lt {
 					"x-csrf-token": r,
 					"Content-Type": "application/json"
 				},
-				body: JSON.stringify({ [m(e)]: V(a) })
+				body: JSON.stringify({ [m(e)]: U(a) })
 			}).then(async (t) => {
 				let n = await t.json();
 				if (!t.ok) return Promise.reject(n);
@@ -2411,7 +2416,7 @@ na, ra = class extends lt {
 				this.setState({
 					spinner: !1,
 					[e]: r,
-					[`${e}Saved`]: K(r),
+					[`${e}Saved`]: J(r),
 					changesToSave: !1
 				});
 			}).catch((e) => {
@@ -2425,14 +2430,14 @@ na, ra = class extends lt {
 	}
 	removeFinanceSymbols(e) {
 		return this.props.fields.flat().forEach((t) => {
-			t.removeFinanceSymbols && (e[t.property] = W(e[t.property]));
+			t.removeFinanceSymbols && (e[t.property] = K(e[t.property]));
 		}), e;
 	}
 	clickCopy() {
 		this.setState({ copyModalOpen: !0 });
 	}
 	render() {
-		let { hideDeleteButton: e, entityName: t, header: n, headerParents: r, linkComponent: i, fields: a, copy: o } = this.props, s = n || `${G(t)} Details`, { spinner: c, justSaved: d, changesToSave: f } = this.state, p = U.Children.map(this.props.children, (e) => U.cloneElement(e, {
+		let { hideDeleteButton: e, entityName: t, header: n, headerParents: r, linkComponent: i, fields: a, copy: o } = this.props, s = n || `${q(t)} Details`, { spinner: c, justSaved: d, changesToSave: f } = this.state, p = G.Children.map(this.props.children, (e) => G.cloneElement(e, {
 			entityName: t,
 			entityNamePlural: na,
 			initialEntity: this.state[`${t}Saved`]
@@ -2453,7 +2458,7 @@ na, ra = class extends lt {
 							children: e.map((e, t) => /* @__PURE__ */ l("div", { children: this.renderField(e) }, t))
 						}, t)),
 						/* @__PURE__ */ u("div", { children: [
-							/* @__PURE__ */ l($, {
+							/* @__PURE__ */ l(rn, {
 								justSaved: d,
 								changesToSave: f,
 								disabled: c,
@@ -2461,14 +2466,14 @@ na, ra = class extends lt {
 									this.clickSave();
 								}
 							}),
-							!e && /* @__PURE__ */ l(rn, {
+							!e && /* @__PURE__ */ l(nn, {
 								entityName: t,
-								confirmDelete: Z.confirmDelete.bind(this, {
+								confirmDelete: Q.confirmDelete.bind(this, {
 									callback: this.props.customDeletePath || this.props.deleteCallback ? this.deleteCallback.bind(this) : null,
 									csrfToken: this.props.csrfToken
 								})
 							}),
-							o && /* @__PURE__ */ l(Q, {
+							o && /* @__PURE__ */ l($, {
 								float: !0,
 								margin: !0,
 								text: "Copy",
@@ -2479,7 +2484,7 @@ na, ra = class extends lt {
 							})
 						] }),
 						/* @__PURE__ */ l(ln, { visible: c }),
-						/* @__PURE__ */ l(oe, { visible: c })
+						/* @__PURE__ */ l(ae, { visible: c })
 					]
 				}),
 				this.renderCopyModal.call(this, p)
@@ -2488,9 +2493,9 @@ na, ra = class extends lt {
 	}
 	renderField(e) {
 		switch (e.entity = this.props.entityName, e.type) {
-			case "dropdown": return Z.renderDropDown.bind(this)(e);
-			case "switch": return Z.renderSwitch.bind(this)(e);
-			default: return Z.renderField.bind(this)(e);
+			case "dropdown": return Q.renderDropDown.bind(this)(e);
+			case "switch": return Q.renderSwitch.bind(this)(e);
+			default: return Q.renderField.bind(this)(e);
 		}
 	}
 	deleteCallback() {
@@ -2500,9 +2505,9 @@ na, ra = class extends lt {
 	renderCopyModal(e) {
 		if (this.props.children) return /* @__PURE__ */ l(o, {
 			isOpen: this.state.copyModalOpen,
-			onRequestClose: I.closeModals.bind(this),
+			onRequestClose: L.closeModals.bind(this),
 			contentLabel: "Modal",
-			style: I.modalStyles(this.props.modalDimensions, this.props.modalRows),
+			style: L.modalStyles(this.props.modalDimensions, this.props.modalRows),
 			children: e
 		});
 	}
@@ -2513,7 +2518,7 @@ ia = (e, t) => {
 	return n >= 0 && e.splice(n, 1), e;
 }, 
 // src/containers/search-criteria.jsx
-aa = class extends lt {
+aa = class extends st {
 	constructor(e) {
 		super(e), this.state = {
 			criteria: {},
@@ -2596,7 +2601,7 @@ aa = class extends lt {
 				break;
 			case "date range":
 				let t = /* @__PURE__ */ new Date();
-				r.startDate = tt(t), r.endDate = tt(t);
+				r.startDate = de(t), r.endDate = de(t);
 				break;
 			case "static dropdown":
 				r.value = e.options[0].value;
@@ -2642,7 +2647,7 @@ aa = class extends lt {
 					children: [
 						this.renderFields(),
 						/* @__PURE__ */ l("hr", { className: "jsx-3038032855" }),
-						/* @__PURE__ */ l(Q, {
+						/* @__PURE__ */ l($, {
 							onClick: () => this.clickSearch(),
 							text: t,
 							disabled: e,
@@ -2653,7 +2658,7 @@ aa = class extends lt {
 				/* @__PURE__ */ l(ln, { visible: e }),
 				/* @__PURE__ */ l(lr, { visible: e })
 			]
-		}), /* @__PURE__ */ l(H, {
+		}), /* @__PURE__ */ l(W, {
 			id: "3038032855",
 			children: ["hr.jsx-3038032855{margin-left:-32px;width:calc(100% + 64px);margin-bottom:30px;}"]
 		})] });
@@ -2673,7 +2678,7 @@ aa = class extends lt {
 							className: "jsx-749171507 col-xs-2",
 							children: /* @__PURE__ */ l("div", {
 								className: "jsx-749171507 switch-container",
-								children: I.renderSwitchComponent({
+								children: L.renderSwitchComponent({
 									onChange: this.updateCheckbox.bind(this, e),
 									checked: t,
 									property: e.name
@@ -2683,7 +2688,7 @@ aa = class extends lt {
 					})
 				}, `${e.name}${e.type === "number range" ? "-range" : ""}`);
 			})
-		}), /* @__PURE__ */ l(H, {
+		}), /* @__PURE__ */ l(W, {
 			id: "749171507",
 			children: [
 				".fields-container.jsx-749171507{overflow:scroll;}",
@@ -2694,7 +2699,7 @@ aa = class extends lt {
 		})] });
 	}
 	renderField(e, t) {
-		let { criteria: n } = this.state, r = e.columnHeader || G(e.name), i = n[e.name] && n[e.name].hasOwnProperty("value") ? n[e.name].value : "", a = n[e.name] && n[e.name].hasOwnProperty("text") ? n[e.name].text : "";
+		let { criteria: n } = this.state, r = e.columnHeader || q(e.name), i = n[e.name] && n[e.name].hasOwnProperty("value") ? n[e.name].value : "", a = n[e.name] && n[e.name].hasOwnProperty("text") ? n[e.name].text : "";
 		switch (e.type) {
 			case "yes/no": return t ? /* @__PURE__ */ u("div", {
 				className: `col-xs-${e.columnWidth}`,
@@ -2767,7 +2772,7 @@ aa = class extends lt {
 					}),
 					/* @__PURE__ */ l("div", { className: "jsx-966757463 no-field-error" })
 				]
-			}), /* @__PURE__ */ l(H, {
+			}), /* @__PURE__ */ l(W, {
 				id: "966757463",
 				children: [".checkboxes-container.jsx-966757463{border:1px solid #E4E9ED;border-radius:3px;padding:15px;padding-bottom:7px;}"]
 			})] }) : /* @__PURE__ */ u("div", {
@@ -2802,11 +2807,11 @@ aa = class extends lt {
 					}),
 					t ? /* @__PURE__ */ l("div", {
 						className: "col-xs-1 select-from-modal",
-						onClick: I.changeState.bind(this, o, !0)
+						onClick: L.changeState.bind(this, o, !0)
 					}) : null,
-					/* @__PURE__ */ l(de, {
+					/* @__PURE__ */ l(H, {
 						isOpen: this.state[o],
-						onClose: I.closeModals.bind(this),
+						onClose: L.closeModals.bind(this),
 						options: this.state[e.responseArrayName] || [],
 						property: e.optionDisplayProperty,
 						func: (t) => {
@@ -2842,7 +2847,7 @@ aa = class extends lt {
 						}),
 						/* @__PURE__ */ l("div", { className: "jsx-455868944 no-field-error" })
 					]
-				}), /* @__PURE__ */ l(H, {
+				}), /* @__PURE__ */ l(W, {
 					id: "455868944",
 					children: [
 						".number-range.jsx-455868944{width:100px !important;}",
@@ -2877,7 +2882,7 @@ aa = class extends lt {
 						}),
 						/* @__PURE__ */ l("div", { className: "jsx-455868944 no-field-error" })
 					]
-				}), /* @__PURE__ */ l(H, {
+				}), /* @__PURE__ */ l(W, {
 					id: "455868944",
 					children: [
 						".number-range.jsx-455868944{width:100px !important;}",
@@ -2925,7 +2930,7 @@ aa = class extends lt {
 						className: "jsx-3435652143",
 						children: t.text
 					})]
-				}), /* @__PURE__ */ l(H, {
+				}), /* @__PURE__ */ l(W, {
 					id: "3435652143",
 					children: [
 						".checkbox-container.jsx-3435652143{margin-bottom:8px;}",
@@ -2939,7 +2944,7 @@ aa = class extends lt {
 	}
 }, 
 // src/containers/search-index.jsx
-oa = class extends lt {
+oa = class extends st {
 	constructor(e) {
 		super(e);
 		let t = this.props.entityNamePlural || `${this.props.entityName}s`, n = m(t), r = f(t), i = this.props.columns.map((e) => typeof e == "string" ? { name: e } : e), a = {
@@ -2971,7 +2976,7 @@ oa = class extends lt {
 		}) : this.fetchEntities();
 	}
 	componentDidUpdate() {
-		I.updateJobModal.call(this);
+		L.updateJobModal.call(this);
 	}
 	fetchEntities() {
 		let { batchSize: e, staticSearchCriteria: t } = this.props, { directory: n, page: r, orderByColumn: i, orderByDir: a, searchCriteria: o, arrayName: s } = this.state, c = Object.assign({}, o, t || {}), l = {
@@ -2981,7 +2986,7 @@ oa = class extends lt {
 			orderDir: a,
 			searchCriteria: c
 		};
-		fetch(`/api/${n}?${ot(V(l))}`).then((e) => e.json()).then((e) => {
+		fetch(`/api/${n}?${X(U(l))}`).then((e) => e.json()).then((e) => {
 			let { morePages: t, pageNumbers: n } = e;
 			this.setState({
 				spinner: !1,
@@ -3028,9 +3033,9 @@ oa = class extends lt {
 		let r = {
 			order_by: e.dbName || m(e.name),
 			order_dir: e.sortDir || "asc",
-			search_criteria: V(t)
+			search_criteria: U(t)
 		};
-		fetch(`/api/${n}/export?${ot(r)}`).then((e) => e.json()).then((e) => {
+		fetch(`/api/${n}/export?${X(r)}`).then((e) => e.json()).then((e) => {
 			this.setState({
 				job: e.job,
 				spinner: !1,
@@ -3054,15 +3059,15 @@ oa = class extends lt {
 		}), this.props.preserveSearchCriteria && localStorage.setItem(`${this.state.entityNamePlural}SearchCriteria`, JSON.stringify(e));
 	}
 	render() {
-		let { showNewButton: e, showExportButton: t, newButtonText: n, entityName: r, header: i, searchModalRows: a } = this.props, { spinner: o, columns: s, directory: c, arrayName: d, entityNamePlural: f, searchCriteria: p } = this.state, m = Object.keys(p).length > 0, h = U.Children.map(this.props.children, (e) => {
-			if (e && e.props.fields) return U.cloneElement(e, {
+		let { showNewButton: e, showExportButton: t, newButtonText: n, entityName: r, header: i, searchModalRows: a } = this.props, { spinner: o, columns: s, directory: c, arrayName: d, entityNamePlural: f, searchCriteria: p } = this.state, m = Object.keys(p).length > 0, h = G.Children.map(this.props.children, (e) => {
+			if (e && e.props.fields) return G.cloneElement(e, {
 				callback: this.updateSearchCriteria.bind(this),
 				criteria: p,
 				rows: a,
 				entityNamePlural: f
 			});
-		}), g = U.Children.map(this.props.children, (e) => {
-			if (e && e.props.initialEntity) return U.cloneElement(e, {
+		}), g = G.Children.map(this.props.children, (e) => {
+			if (e && e.props.initialEntity) return G.cloneElement(e, {
 				entityName: r,
 				entityNamePlural: f,
 				callback: this.newEntityCallback.bind(this)
@@ -3073,16 +3078,16 @@ oa = class extends lt {
 			children: [
 				/* @__PURE__ */ l("h1", {
 					className: "jsx-2891025996",
-					children: i || G(f)
+					children: i || q(f)
 				}),
-				e && /* @__PURE__ */ l(Q, {
+				e && /* @__PURE__ */ l($, {
 					float: !0,
 					marginLeft: !0,
 					disabled: o,
-					text: n || `Add ${G(r)}`,
-					onClick: L.clickNew.bind(this)
+					text: n || `Add ${q(r)}`,
+					onClick: R.clickNew.bind(this)
 				}),
-				t && /* @__PURE__ */ l(Q, {
+				t && /* @__PURE__ */ l($, {
 					float: !0,
 					marginLeft: !0,
 					disabled: o,
@@ -3090,8 +3095,8 @@ oa = class extends lt {
 					text: "Export"
 				}),
 				/* @__PURE__ */ l("a", {
-					onClick: I.changeState.bind(this, "searchModalOpen", !this.state.searchModalOpen),
-					className: "jsx-2891025996 " + ("btn search-button" + I.renderDisabledButtonClass(this.state.spinner) + (m ? " active" : "") || "")
+					onClick: L.changeState.bind(this, "searchModalOpen", !this.state.searchModalOpen),
+					className: "jsx-2891025996 " + ("btn search-button" + L.renderDisabledButtonClass(this.state.spinner) + (m ? " active" : "") || "")
 				}),
 				/* @__PURE__ */ u("div", {
 					className: "jsx-2891025996 white-box",
@@ -3117,7 +3122,7 @@ oa = class extends lt {
 															this.clickHeader(e);
 														},
 														className: "jsx-2891025996 " + (this.columnHeaderClass.call(this, e) || ""),
-														children: e.header || G(e.name)
+														children: e.header || q(e.name)
 													})
 												}, t))
 											})
@@ -3129,7 +3134,7 @@ oa = class extends lt {
 											}), this.state[d].map((e, t) => /* @__PURE__ */ l("tr", {
 												className: "jsx-2891025996 " + ((this.props.useLinks ? "" : "no-links") || ""),
 												children: s.map((t, n) => {
-													let r = e[t.name], i = t.convertToLocalTime ? nt(/* @__PURE__ */ new Date(r * 1e3)) : r;
+													let r = e[t.name], i = t.convertToLocalTime ? et(/* @__PURE__ */ new Date(r * 1e3)) : r;
 													return this.props.useLinks === !1 ? /* @__PURE__ */ l("td", {
 														className: "jsx-2891025996 " + (t.classes || ""),
 														children: /* @__PURE__ */ l("a", {
@@ -3158,8 +3163,8 @@ oa = class extends lt {
 				}),
 				this.renderNewModal.call(this, g),
 				this.renderSearchModal.call(this, h),
-				I.renderJobModal.call(this, this.state.job),
-				/* @__PURE__ */ l(H, {
+				L.renderJobModal.call(this, this.state.job),
+				/* @__PURE__ */ l(W, {
 					id: "2891025996",
 					children: [
 						".horizontal-scroll.jsx-2891025996{overflow-x:scroll;}",
@@ -3193,18 +3198,18 @@ oa = class extends lt {
 	renderSearchModal(e) {
 		return /* @__PURE__ */ l(o, {
 			isOpen: this.state.searchModalOpen,
-			onRequestClose: I.closeModals.bind(this),
+			onRequestClose: L.closeModals.bind(this),
 			contentLabel: "Modal",
-			style: I.searchModalStyles(this.props.searchModalDimensions, this.props.searchModalRows),
+			style: L.searchModalStyles(this.props.searchModalDimensions, this.props.searchModalRows),
 			children: e
 		});
 	}
 	renderNewModal(e) {
 		if (this.props.showNewButton) return /* @__PURE__ */ l(o, {
 			isOpen: this.state.newEntityModalOpen,
-			onRequestClose: I.closeModals.bind(this),
+			onRequestClose: L.closeModals.bind(this),
 			contentLabel: "Modal",
-			style: I.newEntityModalStyles(this.props.newModalDimensions, this.props.newModalRows),
+			style: L.newEntityModalStyles(this.props.newModalDimensions, this.props.newModalRows),
 			children: e
 		});
 	}
@@ -3213,39 +3218,39 @@ oa = class extends lt {
 		if (!e) return null;
 		let n = e[0] !== 1, r = t, i = e.length;
 		return n && (i += 1), r && (i += 1), /* @__PURE__ */ u("div", {
-			className: H.dynamic([["3170455791", [i]]]) + " page-links-section",
+			className: W.dynamic([["3170455791", [i]]]) + " page-links-section",
 			children: [/* @__PURE__ */ l("div", {
-				className: H.dynamic([["3170455791", [i]]]) + " page-link-boxes-container",
+				className: W.dynamic([["3170455791", [i]]]) + " page-link-boxes-container",
 				children: /* @__PURE__ */ u("div", {
-					className: H.dynamic([["3170455791", [i]]]) + " page-link-boxes-grid",
+					className: W.dynamic([["3170455791", [i]]]) + " page-link-boxes-grid",
 					children: [
 						n ? /* @__PURE__ */ l("div", {
-							className: H.dynamic([["3170455791", [i]]]) + " page-link-box clickable",
+							className: W.dynamic([["3170455791", [i]]]) + " page-link-box clickable",
 							children: "←"
 						}) : null,
 						e.map((e) => e === this.state.page ? /* @__PURE__ */ l("div", {
 							onClick: () => {
 								this.changePage(this.state.page - 1);
 							},
-							className: H.dynamic([["3170455791", [i]]]) + " page-link-box current-page",
+							className: W.dynamic([["3170455791", [i]]]) + " page-link-box current-page",
 							children: e
 						}, e) : /* @__PURE__ */ l("div", {
 							onClick: () => {
 								this.changePage(e);
 							},
-							className: H.dynamic([["3170455791", [i]]]) + " page-link-box clickable",
+							className: W.dynamic([["3170455791", [i]]]) + " page-link-box clickable",
 							children: e
 						}, e)),
 						r ? /* @__PURE__ */ l("div", {
 							onClick: () => {
 								this.changePage(this.state.page + 1);
 							},
-							className: H.dynamic([["3170455791", [i]]]) + " page-link-box clickable",
+							className: W.dynamic([["3170455791", [i]]]) + " page-link-box clickable",
 							children: "→"
 						}) : null
 					]
 				})
-			}), /* @__PURE__ */ l(H, {
+			}), /* @__PURE__ */ l(W, {
 				id: "3170455791",
 				dynamic: [i],
 				children: [
@@ -3287,6 +3292,6 @@ la = {
 		color: "#5F5F5F"
 	}
 };
-export { an as BottomButtons, Q as Button, I as Common, nn as ConfirmDelete, on as ConfirmModal, or as DebouncedSearchIndex, rn as DeleteButton, Z as Details, ur as FullIndex, ln as GrayedOut, L as Index, se as JobModal, ei as ListBox, ti as ListBoxReorderable, ri as ListEntry, B as MONTHS, ii as Message, ai as ModalMessage, de as ModalSelect, la as ModalSelectStyles, cn as NestedHeader, dr as OutlineButton, oe as Progress, $ as SaveButton, ue as SearchBar, aa as SearchCriteria, oa as SearchIndex, ra as SimpleDetails, lr as Spinner, tr as Table, nr as WarningBox, R as alphabetizeArrayOfObjects, ce as commonSort, V as convertObjectKeysToUnderscore, r as createEntity, K as deepCopy, en as deleteEntity, di as destroyNiceSelect, e as ellipsis, ut as fetchEntities, n as fetchEntity, X as getCsrfToken, it as hyphenCase, oi as objectsAreEqual, et as ordinatize, q as parseUrl, at as pluckFromObjectsArray, t as pluralize, ca as rearrangeFields, W as removeFinanceSymbols, ia as removeFromArray, ea as resetNiceSelect, ct as sendRequest, ta as setUpNiceSelect, le as sortArrayOfObjects, si as stringIsDate, ci as stringIsNumber, tt as stringifyDate, nt as stringifyFullDate, rt as stringifyJSONFields, G as titleCase, sa as todayDMY, dt as updateEntity, rr as useJob };
+export { an as BottomButtons, $ as Button, L as Common, tn as ConfirmDelete, on as ConfirmModal, or as DebouncedSearchIndex, nn as DeleteButton, Q as Details, ur as FullIndex, ln as GrayedOut, R as Index, oe as JobModal, ei as ListBox, ti as ListBoxReorderable, ri as ListEntry, le as MONTHS, ii as Message, ai as ModalMessage, H as ModalSelect, la as ModalSelectStyles, cn as NestedHeader, dr as OutlineButton, ae as Progress, rn as SaveButton, ce as SearchBar, aa as SearchCriteria, oa as SearchIndex, ra as SimpleDetails, lr as Spinner, tr as Table, nr as WarningBox, z as alphabetizeArrayOfObjects, B as commonSort, U as convertObjectKeysToUnderscore, r as createEntity, J as deepCopy, dt as deleteEntity, di as destroyNiceSelect, e as ellipsis, ct as fetchEntities, n as fetchEntity, Z as getCsrfToken, nt as hyphenCase, oi as objectsAreEqual, ue as ordinatize, Y as parseUrl, rt as pluckFromObjectsArray, t as pluralize, ca as rearrangeFields, K as removeFinanceSymbols, ia as removeFromArray, ea as resetNiceSelect, ot as sendRequest, ta as setUpNiceSelect, se as sortArrayOfObjects, si as stringIsDate, ci as stringIsNumber, de as stringifyDate, et as stringifyFullDate, tt as stringifyJSONFields, q as titleCase, sa as todayDMY, ut as updateEntity, rr as useJob };
 
 //# sourceMappingURL=index.mjs.map
