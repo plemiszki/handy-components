@@ -19,6 +19,7 @@ import ModalMessage from './containers/modal-message.jsx'
 import ModalSelect from './containers/modal-select.jsx'
 import NestedHeader from './containers/nested-header.jsx'
 import OutlineButton from './containers/outline-button.jsx'
+import PageLinks from './containers/page-links.jsx'
 import Progress from './containers/progress.jsx'
 import WarningBox from './containers/warning-box.jsx'
 import SaveButton from './containers/save-button.jsx'
@@ -104,6 +105,7 @@ export {
   objectsAreEqual,
   ordinatize,
   OutlineButton,
+  PageLinks,
   parseUrl,
   pluckFromObjectsArray,
   pluralize,

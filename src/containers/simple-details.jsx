@@ -137,9 +137,15 @@ export default class SimpleDetails extends Component {
   render() {
     // headerParents: pages above this one, as links before the header with chevrons
     // between them (see NestedHeader): [{ label, href }]. linkComponent renders their
-    // links, with `to` (e.g. react-router's Link).
+    // links, with `to` (e.g. react-router's Link). Or a function of the saved entity
+    // that returns them, for parents that depend on the record (e.g. the film it
+    // belongs to); until the entity arrives, the header is hidden (keeping its space).
     const { hideDeleteButton, entityName, header, headerParents, linkComponent, fields, copy } = this.props;
     const headerText = header || `${titleCase(entityName)} Details`;
+    const savedEntity = this.state[`${entityName}Saved`];
+    const parentsFromEntity = typeof headerParents === 'function';
+    const loaded = Boolean(savedEntity && savedEntity.id);
+    const parents = parentsFromEntity ? (loaded ? headerParents(savedEntity) : []) : headerParents;
     const { spinner, justSaved, changesToSave } = this.state;
 
     const children = React.Children.map(
@@ -155,9 +161,9 @@ export default class SimpleDetails extends Component {
 
     return (
       <div className="handy-component details-component">
-        <h1>
-          { headerParents ? (
-            <NestedHeader parents={ headerParents } text={ headerText } linkComponent={ linkComponent } />
+        <h1 style={ parentsFromEntity && !loaded ? { visibility: 'hidden' } : undefined }>
+          { parents ? (
+            <NestedHeader parents={ parents } text={ headerText } linkComponent={ linkComponent } />
           ) : headerText }
         </h1>
         <div className="white-box">

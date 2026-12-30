@@ -265,7 +265,8 @@ let Details = {
                 ? option[args.optionValueProperty]
                 : option["value"] || option["id"]) == value
           );
-          value = option[args.optionDisplayProperty];
+          // a value that matches no option (e.g. a deleted record's id) shows empty
+          value = option ? option[args.optionDisplayProperty] : "";
         }
       }
       return Details.renderField.call(this, Object.assign(args, { value }));
@@ -440,11 +441,13 @@ let Details = {
         let selectedId = this.state[entity][`${idEntity}Id`];
         value = "";
         if (this.state[calculatedOptionsArrayName] && selectedId) {
-          value = pluckFromObjectsArray({
+          const selected = pluckFromObjectsArray({
             array: this.state[calculatedOptionsArrayName],
             property: "id",
             value: +selectedId,
-          })[optionDisplayProperty];
+          });
+          // an id that matches no option (e.g. 0, or a deleted record's) shows empty
+          value = selected ? selected[optionDisplayProperty] : "";
         }
         return (
           <>
