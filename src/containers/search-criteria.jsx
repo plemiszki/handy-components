@@ -9,7 +9,7 @@ import { stringifyDate } from './utils/convert.js'
 import { removeFromArray } from './utils/mutate.js'
 import { destroyNiceSelect, setUpNiceSelect } from './utils/nice-select.js'
 import GrayedOut from './grayed-out.jsx'
-import Spinner from './spinner.jsx'
+import Progress from './progress.jsx'
 import Button from './button.jsx'
 
 // The fields of a search, in a modal. As SearchIndex's child it gets `criteria` and
@@ -248,7 +248,7 @@ export default class SearchCriteria extends Component {
             />
           </form>
           <GrayedOut visible={ spinner } />
-          <Spinner visible={ spinner } />
+          <Progress visible={ spinner } />
         </div>
         <style jsx>{`
           hr {
