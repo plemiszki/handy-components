@@ -26,6 +26,7 @@ export default class SimpleDetails extends Component {
     entityNamePlural = this.props.entityNamePlural || `${this.props.entityName}s`;
     let obj = {
       spinner: true,
+      loaded: false,
       [this.props.entityName]: this.props.initialEntity,
       [`${this.props.entityName}Saved`]: this.props.initialEntity,
       errors: [],
@@ -47,6 +48,7 @@ export default class SimpleDetails extends Component {
       .then((response) => {
         let newState = {
           spinner: false,
+          loaded: true,
           [entityName]: response[entityName],
           [`${entityName}Saved`]: deepCopy(response[entityName]),
           changesToSave: false
@@ -139,14 +141,22 @@ export default class SimpleDetails extends Component {
     // between them (see NestedHeader): [{ label, href }]. linkComponent renders their
     // links, with `to` (e.g. react-router's Link). Or a function of the saved entity
     // that returns them, for parents that depend on the record (e.g. the film it
-    // belongs to); until the entity arrives, the header is hidden (keeping its space).
+    // belongs to).
     const { hideDeleteButton, entityName, header, headerParents, linkComponent, fields, copy } = this.props;
     const headerText = header || `${titleCase(entityName)} Details`;
     const savedEntity = this.state[`${entityName}Saved`];
-    const parentsFromEntity = typeof headerParents === 'function';
-    const loaded = Boolean(savedEntity && savedEntity.id);
-    const parents = parentsFromEntity ? (loaded ? headerParents(savedEntity) : []) : headerParents;
+    const parents = typeof headerParents === 'function' ? headerParents(savedEntity) : headerParents;
     const { spinner, justSaved, changesToSave } = this.state;
+
+    // first load: only a spinner, centered in the page (the nearest positioned
+    // ancestor of the component)
+    if (!this.state.loaded) {
+      return (
+        <div className="handy-component details-component" style={{ position: 'absolute', inset: 0 }}>
+          <Progress visible />
+        </div>
+      );
+    }
 
     const children = React.Children.map(
       this.props.children,
@@ -161,7 +171,7 @@ export default class SimpleDetails extends Component {
 
     return (
       <div className="handy-component details-component">
-        <h1 style={ parentsFromEntity && !loaded ? { visibility: 'hidden' } : undefined }>
+        <h1>
           { parents ? (
             <NestedHeader parents={ parents } text={ headerText } linkComponent={ linkComponent } />
           ) : headerText }
